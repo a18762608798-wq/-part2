@@ -7,12 +7,8 @@ PAPER_DIR="$(cd "${SCRIPT_DIR}/../docs/paper" && pwd)"
 cd "${PAPER_DIR}"
 mkdir -p build
 
-for pass in 1 2 3; do
-  xelatex -interaction=nonstopmode -output-directory=build main.tex >/dev/null
-  if [ "$pass" -ge 2 ] && ! grep -q "Rerun to get cross-references right" build/main.log; then
-    break
-  fi
-done
+# Communications Physics 模板使用 XeLaTeX + BibTeX (naturemag.bst)
+BIBINPUTS=".:${PAPER_DIR}:" latexmk -xelatex -bibtex -interaction=nonstopmode -outdir=build main.tex >/dev/null
 
 cp build/main.pdf main.pdf
 echo "Built: ${PAPER_DIR}/main.pdf"

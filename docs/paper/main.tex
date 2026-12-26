@@ -1,39 +1,102 @@
 % !TeX program = xelatex
-\documentclass[a4paper,onecolumn,noarxiv]{quantumarticle}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
+% Communications Physics | Article | 中文审稿版式
+% 参考公共配置 /opt/workstation-config/scientific/paper/skills/paper-latex-formatting/templates/commsphys/main-zh.tex
+% 编译命令（项目根目录）：bash scripts/build_paper.sh
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{authblk}
 \usepackage{xeCJK}
-\usepackage{indentfirst}
-\newlength{\bodyindent}
-\setCJKmainfont{Noto Serif CJK SC}
-\setCJKsansfont{Noto Sans CJK SC}
-\usepackage{hyperref}
-\hypersetup{hidelinks}
-\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 \renewcommand{\refname}{参考文献}
-\newcommand{\cx}{\mathrm{CNOT}}
+% 从 docs/paper/ 编译；字体与 LICENSE 固定保存在项目 assets/fonts/。
+\setCJKmainfont[Path=../../assets/fonts/noto-serif-cjk/,
+  BoldFont=NotoSerifCJKsc-Bold.otf,
+  ItalicFont=NotoSerifCJKsc-Regular.otf]{NotoSerifCJKsc-Regular.otf}
+\setCJKmonofont[Path=../../assets/fonts/noto-serif-cjk/]{NotoSerifCJKsc-Regular.otf}
 
-\title{Pauli 算符的对易分组与联合测量}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{204D78}
+\usepackage{lineno}
+\renewcommand{\linenumberfont}{\normalfont\tiny\color{gray}}
+\usepackage{etoolbox}
+% 修复 lineno 与 amsmath 行间公式环境联用时的段落行号缺失问题
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}%
+    {\linenomath\csname old#1\endcsname}%
+    {\csname oldend#1\endcsname\endlinenomath}%
+}
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}%
+  \patchAmsMathEnvironmentForLineno{#1*}%
+}
+\AtBeginDocument{%
+  \patchBothAmsMathEnvironmentsForLineno{equation}%
+  \patchBothAmsMathEnvironmentsForLineno{align}%
+  \patchBothAmsMathEnvironmentsForLineno{flalign}%
+  \patchBothAmsMathEnvironmentsForLineno{alignat}%
+  \patchBothAmsMathEnvironmentsForLineno{gather}%
+  \patchBothAmsMathEnvironmentsForLineno{multline}%
+}
+
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage[font=normalsize,labelfont=bf,labelsep=period]{caption}
+\usepackage{xurl}
+\usepackage[
+  unicode=true,
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  bookmarksnumbered=true,
+  pdftitle={Pauli 算符的对易分组与联合测量},
+  pdfauthor={韩懿杰}
+]{hyperref}
+
+\renewcommand\Affilfont{\normalsize}
+\newcommand{\cx}{\mathrm{CNOT}}
+\newcommand{\eprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{\Large Pauli 算符的对易分组与联合测量}
 \author{韩懿杰}
 \date{}
 
 \begin{document}
+\setlength{\emergencystretch}{1.5em}
+
 \maketitle
-\tableofcontents
-\bigskip
-\settowidth{\bodyindent}{汉字}
-\setlength{\parindent}{\bodyindent}
-\setlength{\parskip}{0pt}
+\linenumbers
+
+\begin{abstract}
+\normalsize
+将量子可观测量在 Pauli 基下的展开项按对易关系分组，是降低物理量期望值测量开销的核心手段。本文首先基于二元辛编码建立逐比特对易（QWC）与全局对易（GC）的代数判据及图着色分组模型，系统推导 QWC 的局部基旋转与结果回收流程、GC 基于 $\mathbb{F}_2$ 列阶梯化简与逐行高斯消元的 Clifford 联合对角化线路构造及相位追踪方法，并给出零额外量子门开销的经典跨组数据复用（Shot Reuse）方案。在 10 比特浅层砖墙纠缠初态上，我们对全空间随机高权重哈密顿量（$L=500,1000$）与全连接 1+2-body 局域低权重哈密顿量（$L=435$）进行了统一预算（$N_{\mathrm{tot}}\approx 2\times 10^5$）的数值对比。结果表明，GC 并非总优于 QWC：在低权重局域模型上，QWC 结合跨组复用可实现 $4.17\times$ 有效采样放大，在零双比特门开销下将总期望估计均方根误差降至 $0.151$，优于 GC 复用的 $0.233$；在高权重稠密模型上，GC 可将测量基数压缩 $4.77$ 倍并将等预算估计误差压低至 QWC 的约 $1/2.3$。结合不同物理平台的时间尺度差异，超导处理器较高的电路切换与加载开销会放大 GC 压缩测量基数的工程收益，而冷原子等慢采样平台则主要受总采样预算制约。
+\end{abstract}
+
+\section*{引言}
 
 本文介绍如何将 Pauli 算符分组以减少对于物理量尤其是力学量期望的测量次数。我们先用二元编码给出两种对易判据，再以逐比特对易（QWC）为例推导分组、基旋转和结果回收的完整过程，进而说明放宽到全局对易（GC）时的共同测量基构造与跨组数据复用，并在 10 比特两类哈密顿量上完成数值验证。结果表明，GC 并非总优于 QWC：低权重局域模型下 QWC 结合零门开销的跨组复用在等预算精度与线路复杂度上更具优势，高权重模型则需依赖 GC 压缩测量基数、提升单发信息量；结合硬件差异，超导平台较高的电路切换开销会放大 GC 的收益，而冷原子等慢采样平台则主要受总采样数制约。
 
-时间关系对于具体实验实现中使用了大量的AI辅助（很难说谁辅助谁），尤其是对于编码和优化部分设置了数值验证模块但并没有进行代码逐行检查。
+时间关系，对于具体实验实现中使用了大量的 AI 辅助（很难说谁辅助谁），尤其是对于编码和优化部分设置了数值验证模块，但并没有进行代码逐行检查。
 
-事实上，我们更想做的是限制 CNOT 门层数（尤其是单层）下的最优分组和实现流程，但是当我们完成QWC和GC部分后发现这一点对于一般的物理上的哈密顿量可能也不是非常实用；而且这已经不是一个简单图顶点着色问题而是一个一般性的布尔整数优化问题了，该问题所耗时间远超我可以支配给这篇论文的时间，遂作罢。
+事实上，我们更想做的是限制 $\cx$ 门层数（尤其是单层）下的最优分组和实现流程，但是当我们完成 QWC 和 GC 部分后发现，这一点对于一般的物理上的哈密顿量可能也不是非常实用；而且这已经不是一个简单图顶点着色问题，而是一个一般性的布尔整数优化问题了，该问题所耗时间远超我可以支配给这篇论文的时间，遂作罢。
 
-\section{Pauli 基的二元编码与对易判据}
-\subsection{算符在 Pauli 基下的展开}
+下文首先在``方法''中完整建立 Pauli 二元编码、QWC/GC 联合测量与跨组数据复用的理论推导及 10 比特数值实验口径，随后在``结果''中对比两类哈密顿量下的分组压缩、线路开销与等预算采样误差，最后在``讨论''中总结两种方案在不同算符权重分布与物理平台上的优势边界。
+
+\section*{方法}
+
+\subsection*{Pauli 基的二元编码与对易判据}
+
+\subsubsection*{算符在 Pauli 基下的展开}
 记单比特 Pauli 基为 $\mathcal B_1=\{I,X,Y,Z\}$。按比特 $1$ 到 $n$ 的顺序从左到右排列各基元，作张量积得到一条 Pauli 串，简记为 $P_1\cdots P_n$。所有这样的串构成 $n$ 比特算符空间的一组正交基
 \[
  \mathcal B_n=\{P_1\otimes\cdots\otimes P_n\mid P_k\in\mathcal B_1\},
@@ -45,15 +108,15 @@
 \end{equation}
 当 $O$ 为可观测量时，$c_P$ 均为实数。在态 $\rho$ 上有 $\langle O\rangle_\rho=\sum_P c_P\langle P\rangle_\rho$。恒等项的期望值为 $1$，只需测量其余系数非零的项。
 
-\subsection{单比特 Pauli 基元的编码}
+\subsubsection*{单比特与多比特 Pauli 串的编码}
 用两个二进制位 $(z_k,x_k)\in\mathbb F_2^2$ 分别记录 $Z$ 和 $X$ 的指数。由于 $ZX=iY$，当两个指数都为 $1$ 时需补上因子 $-i$，故第 $k$ 位的基元可统一写为
 \begin{equation}\label{eq:encoding}
  P_k=(-i)^{z_kx_k}Z^{z_k}X^{x_k},\qquad
  I\leftrightarrow(0,0),\quad X\leftrightarrow(0,1),\quad
  Y\leftrightarrow(1,1),\quad Z\leftrightarrow(1,0).
 \end{equation}
-\subsection{多比特 Pauli 串的编码}
-对 $P=P_1\otimes\cdots\otimes P_n$ 逐位应用式（\ref{eq:encoding}），将所有 $Z$ 指数排在前，所有 $X$ 指数排在后，得到 $2n$ 位二元向量
+
+对 $P=P_1\otimes\cdots\otimes P_n$ 逐位应用式~\eqref{eq:encoding}，将所有 $Z$ 指数排在前，所有 $X$ 指数排在后，得到 $2n$ 位二元向量
 \[
  v(P)=(z_P\mid x_P)=(z_1,\ldots,z_n\mid x_1,\ldots,x_n)\in\mathbb F_2^{2n}.
 \]
@@ -67,8 +130,8 @@ P=(-i)^{\sum_k z_k x_k}\prod_{k=1}^{n} Z_k^{z_k}X_k^{x_k}.
 
 由于 $Z^2=X^2=I$，忽略整体相位时，Pauli 串相乘对应编码逐位异或。例如 $v(XX)\oplus v(ZZ)=(00\mid11)\oplus(11\mid00)=(11\mid11)=v(YY)$。实际乘积还需计入相位，由 $XZ=-iY$ 得 $(XX)(ZZ)=-YY$。
 
-\subsection{逐比特对易与全局对易}\label{sec:commutation}
-按式（\ref{eq:encoding}）展开 $P_kQ_k$ 和 $Q_kP_k$，将两者都排成 $Z$ 在前、$X$ 在后的形式。由 $X^xZ^z=(-1)^{xz}Z^zX^x$（$x,z\in\{0,1\}$），故
+\subsubsection*{逐比特对易与全局对易}
+按式~\eqref{eq:encoding} 展开 $P_kQ_k$ 和 $Q_kP_k$，将两者都排成 $Z$ 在前、$X$ 在后的形式。由 $X^xZ^z=(-1)^{xz}Z^zX^x$（$x,z\in\{0,1\}$），故
 \begin{equation}\label{eq:commutation}
 P_kQ_k=(-1)^{t_k}Q_kP_k,\qquad
 t_k=x_{P,k}z_{Q,k}\oplus z_{P,k}x_{Q,k}.
@@ -83,8 +146,8 @@ PQ=\bigotimes_{k=1}^n(P_kQ_k)=(-1)^{\sum_{k=1}^n t_k}QP.
 
 \textbf{全局对易（GC）}\enspace 要求 $\sum_{k=1}^n t_k\equiv 0\pmod 2$。此时各位的负号两两相消，故 $PQ=QP$。
 
-\section{对易分组与联合测量}
-\subsection{分组问题与图的顶点着色}
+\subsection*{分组问题与图的顶点着色}
+
 每组 Pauli 串共用一套测量设置。选定 QWC 或 GC 后，分组问题可表述为
 \[
 \begin{aligned}
@@ -94,9 +157,9 @@ PQ=\bigotimes_{k=1}^n(P_kQ_k)=(-1)^{\sum_{k=1}^n t_k}QP.
 \end{aligned}
 \]
 
-对 $R\in\{\mathrm{QWC},\mathrm{GC}\}$，定义无向简单图 $G_R=(\mathcal V,E_R)$。\cite{gokhale2019}
+对 $R\in\{\mathrm{QWC},\mathrm{GC}\}$，定义无向简单图 $G_R=(\mathcal V,E_R)$~\cite{gokhale2019}。
 
-\textbf{顶点集}\enspace 由式（\ref{eq:expansion}），待测 Pauli 串构成顶点集 $\mathcal V=\{P\in\mathcal B_n\mid c_P\ne 0,\ P\ne I^{\otimes n}\}$。
+\textbf{顶点集}\enspace 由式~\eqref{eq:expansion}，待测 Pauli 串构成顶点集 $\mathcal V=\{P\in\mathcal B_n\mid c_P\ne 0,\ P\ne I^{\otimes n}\}$。
 
 \textbf{边集}\enspace 记 $d(P,Q)=\sum_{k=1}^n t_k(P,Q)$ 为 $P,Q$ 反对易的位置数，则
 \[
@@ -112,7 +175,8 @@ E_{\mathrm{GC}}&=\bigl\{\{P,Q\}\mid P,Q\in\mathcal V,\ d(P,Q)\equiv 1\pmod 2\big
 \]
 每个非空颜色类 $\mathcal G_j=\{P\in\mathcal V\mid\kappa(P)=j\}$ 对应一个测量组。反之，取 $\kappa(P)$ 为 $P$ 所在组的编号，即得合法着色。因此，最少分组数等于图的色数 $\chi(G_R)$，贪心着色给出其上界。由 $E_{\mathrm{GC}}\subseteq E_{\mathrm{QWC}}$ 得 $\chi(G_{\mathrm{GC}})\leq\chi(G_{\mathrm{QWC}})$。
 
-\subsection{逐比特对易分组测量（QWC）}
+\subsection*{逐比特对易分组测量（QWC）}
+
 以 $\{XI,IX,XX,ZI\}$ 为例。QWC 冲突图中仅有 $ZI$ 与 $XI$、$ZI$ 与 $XX$ 两条边，故最少需要两组，可取 $\{XI,IX,XX\}$ 和 $\{ZI\}$。
 
 \textbf{基旋转}\enspace 在同一组 $\mathcal G$ 内，略去第 $k$ 位的 $I$ 后，至多剩下一种因子。取它作为该位的测量轴 $B_k$。由于 $I$ 编码为 $(0,0)$，对组内编码分别做按位或即可得到共同的基，
@@ -136,8 +200,9 @@ E_{\mathrm{GC}}&=\bigl\{\{P,Q\}\mid P,Q\in\mathcal V,\ d(P,Q)\equiv 1\pmod 2\big
 \end{equation}
 点积按模二计算。例如测量 $\{XI,IX,XX\}$ 时，两位都施加 $H$，读出 $01$ 给三项分别记为 $+1,-1,-1$。同组各项共用 $f(b)$，只有掩码不同。
 
-\subsection{全局对易分组测量（GC）}\label{sec:gc}
-同一 GC 组内的各项在同一位置可能有不同的非恒等因子，此时式（\ref{eq:basis}）的逐位选轴法不再适用。我们要构造一个电路 $V$，使所有 $P\in\mathcal G$ 经 $P\mapsto VPV^\dagger$ 后只含 $I,Z$ 和整体符号。
+\subsection*{全局对易分组测量（GC）}
+
+同一 GC 组内的各项在同一位置可能有不同的非恒等因子，此时式~\eqref{eq:basis} 的逐位选轴法不再适用。我们要构造一个电路 $V$，使所有 $P\in\mathcal G$ 经 $P\mapsto VPV^\dagger$ 后只含 $I,Z$ 和整体符号。
 
 \textbf{编码矩阵}\enspace 设 $\mathcal G=\{P^{(1)},\ldots,P^{(L)}\}$。将 $v(P^{(a)})$ 写在第 $a$ 行，第 $k$ 列与第 $n+k$ 列分别记录第 $k$ 个比特的 $Z$ 和 $X$ 指数，得到
 \[
@@ -148,7 +213,7 @@ E_{\mathrm{GC}}&=\bigl\{\{P,Q\}\mid P,Q\in\mathcal V,\ d(P,Q)\equiv 1\pmod 2\big
  z_{L1}&\cdots&z_{Ln}&x_{L1}&\cdots&x_{Ln}
  \end{array}\right)\in\mathbb F_2^{L\times 2n}.
 \]
-由式（\ref{eq:commutation}），$ZX^{\mathsf T}+XZ^{\mathsf T}$ 的第 $(a,b)$ 个元素为第 $a,b$ 两行反对易的位置数模二，故组内两两对易等价于 $ZX^{\mathsf T}+XZ^{\mathsf T}=0$。
+由式~\eqref{eq:commutation}，$ZX^{\mathsf T}+XZ^{\mathsf T}$ 的第 $(a,b)$ 个元素为第 $a,b$ 两行反对易的位置数模二，故组内两两对易等价于 $ZX^{\mathsf T}+XZ^{\mathsf T}=0$。
 
 \textbf{选取独立生成元}\enspace 在 $\mathbb F_2$ 上对 $A$ 的副本作初等列变换，将其化为列阶梯形。设 $r=\operatorname{rank}(A)$，各主元所在的行号为 $i_1,\ldots,i_r$。由于初等列变换保持行向量之间的线性相关关系，原矩阵中对应的 $r$ 个行向量构成极大线性无关组，故可取
 \[
@@ -174,13 +239,13 @@ E_{\mathrm{GC}}&=\bigl\{\{P,Q\}\mid P,Q\in\mathcal V,\ d(P,Q)\equiv 1\pmod 2\big
 \]
 最后一行由 $Z_k\mapsto Z_jZ_k$、$X_j\mapsto X_jX_k$ 得到，其中 $j$ 为控制位，$k$ 为目标位，$Z_j,X_k$ 均不变。因此用 CNOT 消去一个 $Z$ 分量时，还须同步更新另一侧的 $X$ 分量。
 
-\textbf{逐行消元}\enspace 按 $a=1,\ldots,r$ 依次处理各行，每轮重复以下三步。第 $a$ 轮将 $R_a$ 化为仅含一个 $Z$ 的行，并使其余各行在该比特上均为 $I$。\cite{vandenberg2020}
+\textbf{逐行消元}\enspace 按 $a=1,\ldots,r$ 依次处理各行，每轮重复以下三步。第 $a$ 轮将 $R_a$ 化为仅含一个 $Z$ 的行，并使其余各行在该比特上均为 $I$~\cite{vandenberg2020}。
 
-\textbf{（1）消去 $X$ 分量。}\enspace 逐位检查 $R_a$。遇到 $X$ 就加 $H$，遇到 $Y$ 就先加 $S^\dagger$ 再加 $H$，遇到 $I,Z$ 则不加门。由式（\ref{eq:local}），此时 $R_a=(z\mid 0)$。各行始终线性无关，故 $J=\{j\mid z_j=1\}$ 非空（即当前行对应的 Pauli 串至少含有一个 $Z$）。
+\textbf{（1）消去 $X$ 分量。}\enspace 逐位检查 $R_a$。遇到 $X$ 就加 $H$，遇到 $Y$ 就先加 $S^\dagger$ 再加 $H$，遇到 $I,Z$ 则不加门。由式~\eqref{eq:local}，此时 $R_a=(z\mid 0)$。各行始终线性无关，故 $J=\{j\mid z_j=1\}$ 非空（即当前行对应的 Pauli 串至少含有一个 $Z$）。
 
 \textbf{（2）选主元并消去其余 $Z$。}\enspace 从集合 $J$ 中任选一个位置 $k$ 作为主元，保留该位置的 $Z$。对于其余每个含有 $Z$ 的位置 $j\in J\setminus\{k\}$，依次施加 $\cx_{j\to k}$。在 $R_a$ 中，$z_j$ 更新为 $1\oplus 1=0$，$z_k$ 保持为 $1$，而 $x_j=x_k=0$。共用 $|J|-1$ 个 CNOT，得到 $R_a=(e_k\mid 0)$，其中 $e_k$ 为第 $k$ 个单位行向量。
 
-\textbf{（3）清除主元列。}\enspace 其余行与 $Z_k$ 对易，由式（\ref{eq:commutation}）知 $\mathbf x_k=0$。对每个满足 $b>a$ 且 $z_{bk}=1$ 的行，作 $R_b\leftarrow R_b\oplus R_a$。记第 $b$ 行当前对应的生成元为 $Q$。这一步用 $Q'=QZ_k$ 替换 $Q$，后续消元处理的是第 $k$ 位为 $I$ 的新生成元 $Q'$。由于 $Q=Q'Z_k$，同时对角化 $Q'$ 和 $Z_k$ 也就对角化了 $Q$。这次替换只需更新工作矩阵 $M$，无需加门。
+\textbf{（3）清除主元列。}\enspace 其余行与 $Z_k$ 对易，由式~\eqref{eq:commutation} 知 $\mathbf x_k=0$。对每个满足 $b>a$ 且 $z_{bk}=1$ 的行，作 $R_b\leftarrow R_b\oplus R_a$。记第 $b$ 行当前对应的生成元为 $Q$。这一步用 $Q'=QZ_k$ 替换 $Q$，后续消元处理的是第 $k$ 位为 $I$ 的新生成元 $Q'$。由于 $Q=Q'Z_k$，同时对角化 $Q'$ 和 $Z_k$ 也就对角化了 $Q$。这次替换只需更新工作矩阵 $M$，无需加门。
 
 至此，固定第 $a$ 行和第 $k$ 个比特。若 $a<r$，则对剩余行和比特从步骤（1）开始下一轮。若 $a=r$，则结束循环。
 
@@ -198,7 +263,7 @@ E_{\mathrm{GC}}&=\bigl\{\{P,Q\}\mid P,Q\in\mathcal V,\ d(P,Q)\equiv 1\pmod 2\big
 \]
 主元位于第 $1,2$ 行，第三行是前两行的异或，故取 $G_1=ZX$、$G_2=XY$ 为独立生成元。
 
-\textbf{（2）构造换基电路。}\enspace 从原始矩阵 $A$ 中取出前两行组成工作矩阵 $M$。第一轮先加 $H_2$ 将 $ZX$ 化为 $ZZ$，选第 $2$ 位为主元，加 $\mathrm{CNOT}_{1\to2}$ 后用第一行消去第二行的 $Z_2$，
+\textbf{（2）构造换基电路。}\enspace 从原始矩阵 $A$ 中取出前两行组成工作矩阵 $M$。第一轮先加 $H_2$ 将 $ZX$ 化为 $ZZ$，选第 $2$ 位为主元，加 $\cx_{1\to2}$ 后用第一行消去第二行的 $Z_2$，
 \[
  M=\left(\begin{array}{c|c}10&01\\01&11\end{array}\right)
  \xrightarrow{H_2}
@@ -220,35 +285,35 @@ E_{\mathrm{GC}}&=\bigl\{\{P,Q\}\mid P,Q\in\mathcal V,\ d(P,Q)\equiv 1\pmod 2\big
 
 \textbf{结果回收}\enspace 确定换基电路 $V$ 后，从原始矩阵 $A$ 出发，按电路顺序逐个处理量子门。对每个门，在 $A$ 的全部 $L$ 行上执行与更新 $M$ 时相同的列变换，并逐行追踪相位。消元时的行异或只用于替换生成元，回收结果时跳过这些操作，使第 $a$ 行始终对应原始 Pauli 串 $P^{(a)}$。
 
-按第~1.3~节的约定，将每一项写为 $i^p\prod_k Z_k^{z_k}X_k^{x_k}$，初始 $p=-\sum_k z_kx_k\pmod 4$。
+按前文多比特 Pauli 串编码约定，将每一项写为 $i^p\prod_k Z_k^{z_k}X_k^{x_k}$，初始 $p=-\sum_k z_kx_k\pmod 4$。
 
 $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 $S^\dagger XS=iZX$，当 $x_k=1$ 时，$S_k^\dagger$ 引入因子 $i$。CNOT 分别将 $Z$ 串和 $X$ 串映为同类串，保持先 $Z$ 后 $X$ 的顺序。故用门作用前的编码计算相位增量，
 \[
  \Delta p(H_k)=2z_kx_k,\qquad \Delta p(S_k^\dagger)=x_k,\qquad
  \Delta p(\cx_{j\to k})=0,\qquad p\leftarrow p+\Delta p\pmod 4.
 \]
-最终 $A$ 化为 $(Z'\mid 0)$，$Z'$ 的第 $a$ 行即为 $P^{(a)}$ 的测量掩码 $z'$。由厄米性知 $p'\in\{0,2\}$，故 $VPV^\dagger=i^{p'}\prod_k Z_k^{z'_k}$。仿照式（\ref{eq:readout}），若本组采样 $N$ 次且读出 $b=b_1\cdots b_n$ 的频数为 $f(b)$，则按
+最终 $A$ 化为 $(Z'\mid 0)$，$Z'$ 的第 $a$ 行即为 $P^{(a)}$ 的测量掩码 $z'$。由厄米性知 $p'\in\{0,2\}$，故 $VPV^\dagger=i^{p'}\prod_k Z_k^{z'_k}$。仿照式~\eqref{eq:readout}，若本组采样 $N$ 次且读出 $b=b_1\cdots b_n$ 的频数为 $f(b)$，则按
 \[
  \lambda_P(b)=i^{p'}(-1)^{z'\cdot b},\qquad
  \widehat{\langle P\rangle}=\frac{1}{N}\sum_b f(b)\lambda_P(b)
 \]
 回收期望值即可（其中点积 $z'\cdot b$ 按模二计算）。
 
-上例中，$XY$ 的相位指数依次为 $3\xrightarrow{H_2}1\xrightarrow{\mathrm{CNOT}_{1\to2}}1\xrightarrow{S_1^\dagger}2\xrightarrow{H_1}2$，故其读出须带负号。三项的实际变换为
+上例中，$XY$ 的相位指数依次为 $3\xrightarrow{H_2}1\xrightarrow{\cx_{1\to2}}1\xrightarrow{S_1^\dagger}2\xrightarrow{H_1}2$，故其读出须带负号。三项的实际变换为
 \[
  ZX\mapsto IZ,\qquad XY\mapsto -ZZ,\qquad YZ\mapsto ZI.
 \]
 
-\subsection{跨组数据复用（Shot Reuse）}\label{sec:shot-reuse}
+\subsection*{跨组数据复用（Shot Reuse）}
 
-\textbf{不相交划分的隐性浪费}\enspace 前述 QWC 与 GC 均采用“不相交划分”（disjoint partition）：每条待测 Pauli 串仅归属唯一一个测量组。然而在实际测量中，同一条 Pauli 串往往同时兼容多个测量基。以 QWC 为例，若哈密顿量同时包含 $XY$、$XZ$ 与 $XI$，尽管 $XY$ 与 $XZ$ 必须分属两个测量基，但两者均在第 $1$ 比特上测量了 $X$ 基，因此两组采样数据都完整包含 $XI$ 的期望信息；在不相交划分下，归属某一组外的另一组数据被直接丢弃。类似现象在 GC 中同样存在：对于两比特哈密顿量 $H=XX+YY+XY+YX+ZZ$，$\{XX,YY\}$ 与 $\{XY,YX\}$ 因 $XX$ 与 $XY$ 反对易而必须分属两个 GC 组，但由于 $(XX)(YY)=-ZZ$ 且 $(XY)(YX)=ZZ$，两组的换基电路 $V_1,V_2$ 都会自动把 $ZZ$ 对角化，从而两组读出结果均可恢复 $\langle ZZ\rangle$。
+\textbf{不相交划分的隐性浪费}\enspace 前述 QWC 与 GC 均采用``不相交划分''（disjoint partition）：每条待测 Pauli 串仅归属唯一一个测量组。然而在实际测量中，同一条 Pauli 串往往同时兼容多个测量基。以 QWC 为例，若哈密顿量同时包含 $XY$、$XZ$ 与 $XI$，尽管 $XY$ 与 $XZ$ 必须分属两个测量基，但两者均在第 $1$ 比特上测量了 $X$ 基，因此两组采样数据都完整包含 $XI$ 的期望信息；在不相交划分下，归属某一组外的另一组数据被直接丢弃。类似现象在 GC 中同样存在：对于两比特哈密顿量 $H=XX+YY+XY+YX+ZZ$，$\{XX,YY\}$ 与 $\{XY,YX\}$ 因 $XX$ 与 $XY$ 反对易而必须分属两个 GC 组，但由于 $(XX)(YY)=-ZZ$ 且 $(XY)(YX)=ZZ$，两组的换基电路 $V_1,V_2$ 都会自动把 $ZZ$ 对角化，从而两组读出结果均可恢复 $\langle ZZ\rangle$。
 
-\textbf{零电路开销的经典复用方法}\enspace 在不改动任何已有分组与换基电路（不增加量子门开销、不改变测量基数）的前提下，只需将经典后处理从“单组独占覆盖”扩展为“跨组兼容累加”即可实现基础版跨组数据复用：
+\textbf{零电路开销的经典复用方法}\enspace 在不改动任何已有分组与换基电路（不增加量子门开销、不改变测量基数）的前提下，只需将经典后处理从``单组独占覆盖''扩展为``跨组兼容累加''即可实现基础版跨组数据复用：
 \begin{enumerate}
 \item \textbf{构建组到 Pauli 串的兼容清单。}将所有待测 Pauli 串去重构成全局编码矩阵 $A_{\mathrm{all}}=(Z_{\mathrm{all}}\mid X_{\mathrm{all}})\in\mathbb F_2^{L\times 2n}$。对每个已生成的测量组 $m$：
 \begin{itemize}
 \item \textbf{QWC 情形}：记组 $m$ 在各比特上实际执行的测量轴为 $(z^{(m)},x^{(m)})$（注意组内某比特若全为 $I$，因不施加旋转门而默认按 $Z$ 基读出，即 $(1,0)$）。凡在自身非恒等位 $z_k\lor x_k=1$ 上均满足 $(z_k,x_k)=(z_k^{(m)},x_k^{(m)})$ 的 Pauli 串均可被组 $m$ 回收，其读出掩码仍为 $z_k\lor x_k$，符号为 $+1$。
-\item \textbf{GC 情形}：将 $A_{\mathrm{all}}$ 与初始相位向量顺着组 $m$ 已构造的门序列 $V_m$ 整体按第~\ref{sec:gc}~节规则传播一遍，筛出所有变换后满足 $x'=0$ 的行；这些行即为被 $V_m$ 顺带对角化的全部 Pauli 串，同时直接导出其掩码 $z'$ 与符号 $\epsilon_{P,m}=i^{p'}\in\{\pm 1\}$。
+\item \textbf{GC 情形}：将 $A_{\mathrm{all}}$ 与初始相位向量顺着组 $m$ 已构造的门序列 $V_m$ 整体按上文``全局对易分组测量（GC）''小节的规则传播一遍，筛出所有变换后满足 $x'=0$ 的行；这些行即为被 $V_m$ 顺带对角化的全部 Pauli 串，同时直接导出其掩码 $z'$ 与符号 $\epsilon_{P,m}=i^{p'}\in\{\pm 1\}$。
 \end{itemize}
 \item \textbf{按采样数加权累加合并。}记可回收 Pauli 串 $P$ 的测量组集合为 $\mathcal M(P)$，组 $m$ 采样数为 $N_m$，读出比特串 $b$ 的频数为 $f_m(b)$，对应本征值读出函数为 $\lambda_{P,m}(b)$。将所有兼容组的带符号计数和与采样数分别累加后相除：
 \begin{equation}\label{eq:shot-reuse}
@@ -259,9 +324,7 @@ $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 
 
 式~\eqref{eq:shot-reuse} 等价于将所有兼容组对该算符的独立采样拼接为一个更大的样本池（有效采样数 $N_{\mathrm{eff}}(P)=\sum_{m\in\mathcal M(P)}N_m$），严格保持无偏性。从更一般的重叠分组测量（OGM）~\cite{wu2023} 与系数拆分~\cite{yen2022} 视角看，跨组复用对应将算符系数拆分为 $c_P=\sum_{m\in\mathcal M(P)}c_{P,m}$ 并在各兼容组中联合估计；式~\eqref{eq:shot-reuse} 取 $c_{P,m}=c_P\,N_m/\sum_{k\in\mathcal M(P)}N_k$，无需预先估计态相关的算符协方差即可零额外门开销地降低单条 Pauli 串的采样方差。
 
-\section{10 比特数值实验与结果对比}
-
-\subsection{实验配置：初态制备与两类哈密顿量}\label{sec:exp-setup}
+\subsection*{10 比特数值实验配置}
 
 \textbf{浅层砖墙纠缠初态}\enspace 取系统规模 $n=10$。为避免待测态过于平庸（例如乘积态或使多数随机 Pauli 串期望为零的稳定子态），同时保证线路易于在量子硬件上制备，我们选取一维近邻链上的浅层砖墙纠缠态 $|\psi\rangle=U_{\mathrm{prep}}|0\rangle^{\otimes 10}$：先对各比特施加 $R_y(\theta_k)$，随后依次施加偶键与奇键两层近邻 $\cx$（共 $9$ 个两比特门），最后施加 $R_z(\phi_k)$ 与 $R_y(\psi_k)$，参数取确定性角度
 \begin{equation}\label{eq:prep-angles}
@@ -271,10 +334,10 @@ $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 
 \end{equation}
 完整初态线路总深度仅为 $5$，如图~\ref{fig:brickwall} 所示。
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\linewidth]{../../figs/fig1_brickwall_circuit.pdf}
-\caption{10 比特一维砖墙纠缠初态制备线路与后接换基测量结构。QWC 下 $V$ 仅含单比特旋转门，GC 下 $V$ 由第~\ref{sec:gc}~节的 Clifford 对角化电路给出。}
+\includegraphics[width=0.92\textwidth]{../../figs/fig1_brickwall_circuit.pdf}
+\caption{\textbf{10 比特一维砖墙纠缠初态制备线路与后接换基测量结构。}初态线路总深度为 $5$，包含一层 $R_y$、两层近邻 $\cx$ 与一层 $R_z R_y$ 旋转；QWC 下换基电路 $V$ 仅含单比特旋转门，GC 下 $V$ 由``全局对易分组测量（GC）''小节的 Clifford 对角化电路给出。}
 \label{fig:brickwall}
 \end{figure}
 
@@ -294,9 +357,11 @@ $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 
 该模型平均权重仅为 $1.93$，代表多体自旋模型中以低权重局域项为主的典型结构。在 $|\psi\rangle$ 上，精确期望为 $\langle H_{1+2}\rangle=2.438675$（$429/435$ 项满足 $|\langle P\rangle|>10^{-3}$，最大幅值 $0.9552$）。
 \end{enumerate}
 
-\textbf{工具包实现与评估口径}\enspace 我们在量子测量工具包 \texttt{qmeas} 的 \texttt{qmeas.estimator} 模块中新增了全局对易子模块 \texttt{gc.py}，严格按第~\ref{sec:gc}~节实现了对易检验、$\mathbb F_2$ 列阶梯化简选取独立生成元、逐行高斯消元构造 Clifford 电路 $V$ 及逐门相位与掩码回收，并同时为 QWC 与 GC 实现了第~\ref{sec:shot-reuse}~节的可选跨组数据复用参数 \texttt{reuse\_shots}（统一支持本地 Qiskit Aer 仿真与云端 Quark 接口）。所有方案均先在无采样态矢量模式下与精确解校核，绝对误差均在 $10^{-16}\sim 10^{-15}$ 量级。
+\textbf{工具包实现与无采样校核}\enspace 我们在量子测量工具包 \texttt{qmeas} 的 \texttt{qmeas.estimator} 模块中新增了全局对易子模块 \texttt{gc.py}，严格按前文算法实现了对易检验、$\mathbb F_2$ 列阶梯化简选取独立生成元、逐行高斯消元构造 Clifford 电路 $V$ 及逐门相位与掩码回收，并同时为 QWC 与 GC 实现了可选跨组数据复用参数 \texttt{reuse\_shots}（统一支持本地 Qiskit Aer 仿真与云端 Quark 接口）。所有方案均先在无采样态矢量模式下与精确解校核，绝对误差均在 $10^{-16}\sim 10^{-15}$ 量级。
 
-在有限次采样对比中，对全部三个实例统一设定总采样预算 $N_{\mathrm{tot}}\approx 2\times 10^5$ 次（均匀分摊至各测量基，每组采样 $\lfloor N_{\mathrm{tot}}/M\rfloor$ 次），并独立重复 $T=30$ 轮（同一轮内关闭与开启复用严格共享同一批采样计数以消除对比随机性）。以\textbf{均方根误差}（RMSE）衡量单轮完整采样对总期望与单项期望的估计精度：
+\subsection*{统计分析}
+
+在有限次采样对比中，对全部三个测试实例统一设定总采样预算 $N_{\mathrm{tot}}\approx 2\times 10^5$ 次（均匀分摊至各测量基，每组采样 $\lfloor N_{\mathrm{tot}}/M\rfloor$ 次），并独立重复 $T=30$ 轮。同一轮内，关闭复用与开启复用严格共享同一批测量直方图计数，以消除样本抽样差异带来的随机干扰。以\textbf{均方根误差}（RMSE）衡量单轮完整采样对总期望与单项期望的估计精度：
 \begin{equation}\label{eq:rmse}
  \mathrm{RMSE}\big(\widehat{\langle H\rangle}\big)
  =\sqrt{\frac{1}{T}\sum_{t=1}^{T}\left(\widehat{\langle H\rangle}^{(t)}-\langle H\rangle\right)^2},\qquad
@@ -305,16 +370,21 @@ $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 
 \end{equation}
 在无硬件噪声模拟下所有估计器均严格无偏，故 RMSE 反映单轮消耗 $N_{\mathrm{tot}}$ 次采样时的统计涨落幅度（近似等于单轮估计的标准误）。
 
-\subsection{QWC 与 GC 的分组压缩与等预算精度对比}\label{sec:exp-qwc-gc}
+\FloatBarrier
+\section*{结果}
+
+\subsection*{QWC 与 GC 的分组压缩与等预算精度对比}
 
 表~\ref{tab:exp10q} 与图~\ref{fig:qwc-vs-gc} 汇总了三个测试实例在标准不相交划分（关闭复用）下 QWC 与 GC 的分组规模、换基线路开销与等预算估计精度。
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
+\caption{\textbf{两类 10 比特哈密顿量下 QWC 与 GC 的分组规模、换基线路开销与等预算估计精度对比。}采用标准不相交划分（关闭跨组复用），总采样预算 $N_{\mathrm{tot}}\approx 2\times 10^5$，重复 $T=30$ 轮按式~\eqref{eq:rmse} 统计 RMSE。}
+\label{tab:exp10q}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{1.16}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
 \toprule
 哈密顿量 & 方案 & 测量基 & 每组项数 & 换基 $\cx$ & 无采样误差 & 等预算 & 等预算 \\[-2pt]
 （项数 $L$） & & 数（组） & （均/最大/单项） & （均/最大） & $|\Delta\langle H\rangle|$ & 每组采样 & 总 RMSE \\
@@ -329,14 +399,12 @@ $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 
 ($L=435$)  & GC  & $22$  & $19.77\,/\,50\,/\,0$  & $8.00\,/\,9$     & $2.22{\times}10^{-15}$ & $9090$ & $0.287$ \\
 \bottomrule
 \end{tabular*}
-\caption{两类 10 比特哈密顿量下 QWC 与 GC 的分组规模、换基线路开销与等预算估计精度对比（标准不相交划分，$N_{\mathrm{tot}}\approx 2\times 10^5$，重复 $T=30$ 轮按式~\eqref{eq:rmse} 统计 RMSE）。}
-\label{tab:exp10q}
 \end{table}
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.96\linewidth]{../../figs/fig2_qwc_vs_gc.pdf}
-\caption{两类 10 比特哈密顿量下 QWC 与 GC 的测量基数（左）及等预算（$2\times 10^5$ shots，关闭复用）总期望估计 RMSE（右）对比。}
+\includegraphics[width=0.96\textwidth]{../../figs/fig2_qwc_vs_gc.pdf}
+\caption{\textbf{两类 10 比特哈密顿量下 QWC 与 GC 的分组压缩与基线估计精度对比。}左图为不同测试实例的测量基数（组数），右图为等总预算（$2\times 10^5$ shots，关闭复用）下的总期望估计 RMSE。}
 \label{fig:qwc-vs-gc}
 \end{figure}
 
@@ -347,16 +415,18 @@ $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 
 \item \textbf{基数更少并不必然保证总期望方差更低。}在 1+2-body 实例上，虽然 GC 将组数压低了 $33.3\%$ 且逐项平均 $\overline{\mathrm{RMSE}}_P$ 优于 QWC（$0.0101$ 对 $0.0123$），但两者的总期望 RMSE 却几乎持平（GC $0.287$ 略高于 QWC $0.280$）。这是因为在当前砖墙初态下，GC 单组内合并的项数更多（均 $19.8$ 项），组内算符之间的正向协方差 $\mathrm{Cov}(P,Q)=\langle PQ\rangle-\langle P\rangle\langle Q\rangle$ 抵消了每组采样数提升 $1.5\times$ 带来的收益。
 \end{enumerate}
 
-\subsection{跨组数据复用（Shot Reuse）的效果对比}\label{sec:exp-reuse}
+\subsection*{跨组数据复用（Shot Reuse）的效果对比}
 
-在同一批 $T=30$ 轮采样计数上开启第~\ref{sec:shot-reuse}~节的跨组数据复用后，统计各实例的平均/最大有效采样复用倍率 $N_{\mathrm{eff}}(P)/N_{\mathrm{group}}$、逐项平均 $\overline{\mathrm{RMSE}}_P$ 以及总期望 $\mathrm{RMSE}(\widehat{\langle H\rangle})$，结果汇总于表~\ref{tab:shot-reuse} 与图~\ref{fig:shot-reuse}（表~\ref{tab:shot-reuse} 关闭复用列的总 RMSE 与表~\ref{tab:exp10q} 完全一致）。
+在同一批 $T=30$ 轮采样计数上开启``方法''中``跨组数据复用''小节的经典回收方案后，统计各实例的平均/最大有效采样复用倍率 $N_{\mathrm{eff}}(P)/N_{\mathrm{group}}$、逐项平均 $\overline{\mathrm{RMSE}}_P$ 以及总期望 $\mathrm{RMSE}(\widehat{\langle H\rangle})$，结果汇总于表~\ref{tab:shot-reuse} 与图~\ref{fig:shot-reuse}（表~\ref{tab:shot-reuse} 关闭复用列的总 RMSE 与表~\ref{tab:exp10q} 完全一致）。
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
-\footnotesize
+\caption{\textbf{两类 10 比特哈密顿量下关闭与开启跨组数据复用（\texttt{reuse\_shots}）的效果对比。}等预算 $N_{\mathrm{tot}}\approx 2\times 10^5$，重复 $T=30$ 轮共享采样数据；加粗数值突出显示局域低权重模型上 QWC 开启复用后的最优精度与放大倍率。}
+\label{tab:shot-reuse}
+\scriptsize
 \setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.16}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
 \toprule
 哈密顿量 & 方案 & 测量基数 & 复用倍率 & 逐项 $\overline{\mathrm{RMSE}}_P$ & 总期望 RMSE & 无采样误差 \\[-2pt]
  & & （每组采样） & 均（最大/占比） & 关$\to$开（降幅） & 关$\to$开（降幅） & （开启复用） \\
@@ -371,38 +441,46 @@ $H$ 交换 $Z,X$，当两者同时出现时，需将 $XZ$ 重排为 $-ZX$。由 
 ($L=435$)  & GC  & $22\,(9090)$  & $2.41\times\,(11\times/55.4\%)$  & $0.0101{\to}0.0079\,(1.29\times)$ & $0.287{\to}0.233\,(1.24\times)$ & $8.88{\times}10^{-16}$ \\
 \bottomrule
 \end{tabular*}
-\caption{两类 10 比特哈密顿量下关闭与开启跨组数据复用（\texttt{reuse\_shots}）的效果对比（等预算 $N_{\mathrm{tot}}\approx 2\times 10^5$，重复 $T=30$ 轮共享采样数据）。}
-\label{tab:shot-reuse}
 \end{table}
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.90\linewidth]{../../figs/fig3_shot_reuse.pdf}
-\caption{跨组数据复用实验对比：（a）全空间随机（$L=500,1000$）与全连接 1+2-body（$L=435$）下 QWC 与 GC 的平均有效采样复用倍率；（b）、（c）1+2-body 局域哈密顿量下关闭与开启复用的逐项平均 RMSE 及总期望 RMSE；（d）、（e）全空间随机哈密顿量（$L=500,1000$）下关闭与开启复用的逐项平均 RMSE 及总期望 RMSE。}
+\includegraphics[width=0.92\textwidth]{../../figs/fig3_shot_reuse.pdf}
+\caption{\textbf{跨组数据复用实验对比。}面板 \textbf{a} 给出全空间随机（$L=500,1000$）与全连接 1+2-body（$L=435$）下 QWC 与 GC 的平均有效采样复用倍率；面板 \textbf{b}、\textbf{c} 展示 1+2-body 局域哈密顿量下关闭与开启复用的逐项平均 RMSE 及总期望 RMSE；面板 \textbf{d}、\textbf{e} 展示全空间随机哈密顿量（$L=500,1000$）下关闭与开启复用的逐项平均 RMSE 及总期望 RMSE。}
 \label{fig:shot-reuse}
 \end{figure}
 
 对比结果进一步明确了跨组数据复用的适用边界与实际价值：
 \begin{enumerate}
 \item \textbf{复用红利高度依赖算符权重分布。}全空间随机项以高权重为主（权重 $\ge 8$ 的项占比超过一半，几乎无法被其他测量基顺带兼容），因此 $L=500$ 与 $L=1000$ 下的复用项占比仅为 $4.6\%\sim 12.1\%$，平均复用倍率仅 $1.05\times\sim 1.25\times$，开启复用前后精度变化微弱；而在 1+2-body 局域哈密顿量下，QWC 有 $70.3\%$ 的项被多组覆盖，平均复用倍率高达 $4.17\times$（其中单体项平均 $11.0\times=33/3$、两体项平均 $3.67\times=33/9$，与局域基均匀覆盖的理论预期完全吻合），GC 的平均复用倍率亦达到 $2.41\times$（单体项 $6.0\times$，两体项 $2.15\times$）。
-\item \textbf{局域模型下 QWC 结合复用实现“零门反超”。}在 1+2-body 哈密顿量上，开启零额外门开销的跨组复用后，QWC 的逐项平均 RMSE 降低 $1.57\times$、总期望 RMSE 降低 $1.85\times$ 至 $0.151$，显著优于开启复用后的 GC（$0.233$），同时完全保留 $0$ 个 $\cx$ 的硬件优势。结合第~\ref{sec:exp-qwc-gc}~节结论可见：高权重稠密哈密顿量应优先采用 GC 压缩测量基数，而低权重局域自旋哈密顿量则可优先采用 QWC 配合经典跨组数据复用。
+\item \textbf{局域模型下 QWC 结合复用实现``零门反超''。}在 1+2-body 哈密顿量上，开启零额外门开销的跨组复用后，QWC 的逐项平均 RMSE 降低 $1.57\times$、总期望 RMSE 降低 $1.85\times$ 至 $0.151$，显著优于开启复用后的 GC（$0.233$），同时完全保留 $0$ 个 $\cx$ 的硬件优势。结合上文 QWC 与 GC 基准对比可见：高权重稠密哈密顿量应优先采用 GC 压缩测量基数，而低权重局域自旋哈密顿量则可优先采用 QWC 配合经典跨组数据复用。
 \item \textbf{逐项方差与总和协方差的差异。}表~\ref{tab:shot-reuse} 显示，按式~\eqref{eq:shot-reuse} 合并在所有实例上都稳定降低了逐项平均 $\overline{\mathrm{RMSE}}_P$，但在高权重随机 GC 实例上总期望 RMSE 略有波动（$0.366\to 0.377$、$0.850\to 0.855$）。原因正是同组回收项之间存在态相关协方差，简单的按采样数等权平均并非总方差的全局最优权重；若要进一步压低总方差，则需联合优化重叠分组与拆分系数 $c_{P,m}$~\cite{wu2023,yen2022}。
 \end{enumerate}
 
-\section{结论：两种测量方案的适用范围与优势边界}\label{sec:conclusion}
+\FloatBarrier
+\section*{讨论}
 
 综上，在可以达到足够测量基的前提下，GC 并不总是优于 QWC，而是首先取决于量子比特表象下的 Pauli 权重分布：局域自旋等低权重哈密顿量在局域基底下跨组兼容性高，QWC 配合零门开销的等权复用即可在等预算精度与线路复杂度上双重占优；而全空间随机串，或经 Jordan--Wigner 编码拖出长 $Z$ 链的量子化学与费米子高权重哈密顿量逐比特冲突剧烈、复用空间极小，必须依赖 GC 的多比特 Clifford 换基压缩测量基数并提高单发信息量，才能在等预算下显著压低误差（等价于大幅减少同精度所需总采样数）。在无态先验的通用场景下，式~\eqref{eq:shot-reuse} 的等权复用已是稳健基线，仅在特定量子态或非均匀系数体系中再考虑协方差感知优化~\cite{wu2023,yen2022}。
 
 落到具体物理平台，两者的工程边界随采样与切换时间尺度而分化。在\textbf{超导平台}上，单发采样处于微秒量级，而电路切换、加载与云端排队开销常达毫秒至秒级（部分平台还按电路条数限额），GC 压缩电路种类的收益被明显放大，但需权衡近邻拓扑下多比特换基门的噪声代价；而在\textbf{冷原子（中性原子）}等慢采样平台上，单发采样受原子装载、重排与读出限制达数十至数百毫秒，切换开销可被采样周期掩盖，瓶颈直接落在总采样数上——低权重模型更宜采用零双比特门的 QWC 结合复用，高权重模型则可借其全连接特性发挥 GC 压缩总采样数的优势。
 
-\begin{thebibliography}{9}
-\bibitem{gokhale2019}
-P. Gokhale et al., \emph{Minimizing State Preparations in Variational Quantum Eigensolver by Partitioning into Commuting Families} (2019). \href{https://arxiv.org/abs/1907.13623}{arXiv:1907.13623}.
-\bibitem{vandenberg2020}
-E. van den Berg and K. Temme, \emph{Circuit optimization of Hamiltonian simulation by simultaneous diagonalization of Pauli clusters} (2020). \href{https://arxiv.org/abs/2003.13599}{arXiv:2003.13599}.
-\bibitem{wu2023}
-B. Wu, J. Sun, Q. Huang, and X. Yuan, \emph{Overlapped grouping measurement: A unified framework for measuring quantum states}, Quantum \textbf{7}, 896 (2023). \href{https://arxiv.org/abs/2105.13091}{arXiv:2105.13091}.
-\bibitem{yen2022}
-T.-C. Yen, A. Ganeshram, and A. F. Izmaylov, \emph{Deterministic improvements of quantum measurements with grouping of compatible operators, non-local transformations, and covariance estimates} (2022). \href{https://arxiv.org/abs/2201.01471}{arXiv:2201.01471}.
-\end{thebibliography}
+\section*{数据可用性}
+
+本研究所使用的 10 比特数值实验原始统计数据已保存于项目仓库的 \path{data/exp_unified_results.json}，并可通过运行仓库中的实验脚本完全复现。
+
+\section*{代码可用性}
+
+本论文对应的实验与绘图代码公开于 \url{https://github.com/a18762608798-wq/-part2}，核心对易分组、Clifford 换基与跨组数据复用实现位于配套量子测量工具包 \texttt{qmeas}（\url{https://github.com/a18762608798-wq/qmeas}）。
+
+\bibliographystyle{naturemag}
+\bibliography{references}
+
+\section*{作者贡献}
+
+韩懿杰完成本文的理论推导、数值实验设计、结果分析与论文撰写（数值代码与辅助实现过程中使用了 AI 辅助工具，并通过数值验证模块核验正确性）。
+
+\section*{利益冲突声明}
+
+作者声明不存在利益冲突。
+
 \end{document}

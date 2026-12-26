@@ -20,12 +20,15 @@
 │   ├── fig1_brickwall_circuit.{pdf,png}
 │   ├── fig2_qwc_vs_gc.{pdf,png}
 │   └── fig3_shot_reuse.{pdf,png}
+├── assets/fonts/               # 项目内置中文字体（Noto Serif CJK SC 与 SIL OFL LICENSE）
+│   └── noto-serif-cjk/
 └── docs/                       # 理论稿与 LaTeX 论文工程
     ├── 理论稿.md                # 与论文正文同步维护的 Markdown 稿件
     └── paper/
-        ├── main.tex            # 论文主文件（直接引用 ../../figs/）
-        ├── main.pdf            # 编译产出的 9 页最终 PDF
-        └── build/              # XeLaTeX 编译中间产物
+        ├── main.tex            # Communications Physics 中文审稿版式主文件（引用 ../../figs/）
+        ├── references.bib      # naturemag BibTeX 文献库
+        ├── main.pdf            # 编译产出的最终 PDF
+        └── build/              # XeLaTeX / BibTeX 编译中间产物
 ```
 
 ## 复现与编译
@@ -42,8 +45,8 @@
    ```
    输出至 `figs/fig{1,2,3}_*.{pdf,png}`。
 
-3. **编译论文 PDF**（依赖 XeLaTeX 与 `Noto Serif/Sans CJK SC` 字体）：
+3. **编译论文 PDF**（依赖 `latexmk`、`xelatex`、`bibtex` 与项目内置 `assets/fonts/noto-serif-cjk/` 字体）：
    ```bash
    bash scripts/build_paper.sh
    ```
-   输出至 `docs/paper/main.pdf`（中间文件隔离在 `docs/paper/build/`）。
+   按 *Communications Physics* 中文审稿版式输出至 `docs/paper/main.pdf`（中间文件隔离在 `docs/paper/build/`）。
