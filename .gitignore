@@ -1,0 +1,27 @@
+# LaTeX 编译中间产物（保留 docs/paper/main.pdf 与 figs/*.{pdf,png}）
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+docs/paper/build/
+
+# Python 缓存与本地环境
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*~
