@@ -2,11 +2,12 @@
 """运行 10 比特 Classical Shadow（随机 Pauli / 随机 Haar / 去随机化 Pauli）统一口径对比实验。
 
 与 scripts/run_unified_exp.py 保持完全一致的初态、三组哈密顿量、总预算（2e5 shots）与
-独立重复轮数（T=30），输出保存至 data/exp_shadow_results.json。
+独立重复轮数（T=200），默认启用 GPU FP32（自动回退 CPU），输出保存至 data/exp_shadow_results.json。
 """
 
 from __future__ import annotations
 
+import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
 import os
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from qmeas.random.shadow import _detect_gpu_backend
 from src.models import (
     build_all_to_all_1_2_body,
     build_brickwall_state,
@@ -36,15 +38,21 @@ from src.shadow import (
     verify_dense_equivalence,
 )
 
-# 全局只读共享数据，用于多进程 worker 避免重复序列化大对象
+# 全局只读共享数据，用于多进程 CPU worker 避免重复序列化大对象
 _G_SV_DATA: np.ndarray | None = None
 _G_CODES: np.ndarray | None = None
+_G_PRECISION: str = "single"
+_G_BATCH_SIZE: int = 2000
 
 
-def _init_worker(sv_data: np.ndarray, codes: np.ndarray) -> None:
-    global _G_SV_DATA, _G_CODES
+def _init_worker(
+    sv_data: np.ndarray, codes: np.ndarray, precision: str, batch_size: int
+) -> None:
+    global _G_SV_DATA, _G_CODES, _G_PRECISION, _G_BATCH_SIZE
     _G_SV_DATA = sv_data
     _G_CODES = codes
+    _G_PRECISION = precision
+    _G_BATCH_SIZE = batch_size
 
 
 def _worker_random_trial(task: tuple[str, int, int, int, int]) -> tuple[int, np.ndarray]:
@@ -58,7 +66,9 @@ def _worker_random_trial(task: tuple[str, int, int, int, int]) -> tuple[int, np.
         num_settings=num_settings,
         shots_per_setting=shots_per_setting,
         seed=seed,
-        batch_size=2000,
+        device="CPU",
+        batch_size=_G_BATCH_SIZE,
+        precision=_G_PRECISION,
     )
     return trial_idx, est
 
@@ -81,7 +91,18 @@ def _summarize_trials(
 
 
 def main() -> None:
-    only_pauli_merge = "--only-pauli-merge" in sys.argv
+    parser = argparse.ArgumentParser(description="运行 10 比特 Classical Shadow 对比实验")
+    parser.add_argument("--only-pauli-merge", action="store_true")
+    parser.add_argument("--device", default="auto", choices=["auto", "GPU", "CPU"])
+    parser.add_argument("--precision", default="single", choices=["single", "double"])
+    parser.add_argument("--batch-size", type=int, default=None)
+    args = parser.parse_args()
+
+    only_pauli_merge = args.only_pauli_merge
+    backend = _detect_gpu_backend(args.device)
+    use_gpu = backend != "numpy"
+    batch_size = args.batch_size if args.batch_size is not None else (20_000 if use_gpu else 2_000)
+
     t_start = time.perf_counter()
     num_qubits = 10
     total_budget = 200_000
@@ -148,38 +169,57 @@ def main() -> None:
         (20_000, 10),
         (200_000, 1),
     ]
-    max_workers = min(32, max(1, (os.cpu_count() or 4) * 2 // 3))
-    print(f"[并行配置] workers={max_workers}, trials={num_trials}, total_budget={total_budget}")
+    max_workers = 1 if use_gpu else min(32, max(1, (os.cpu_count() or 4) * 2 // 3))
+    print(
+        f"[运行配置] backend={backend}, precision={args.precision}, "
+        f"batch_size={batch_size}, workers={max_workers}, trials={num_trials}, "
+        f"total_budget={total_budget}"
+    )
 
     ensembles_to_run = ("pauli",) if only_pauli_merge else ("pauli", "haar")
     random_results: dict[str, dict[str, list[dict]]] = {
         name: {ens: [] for ens in ensembles_to_run} for name, _, _ in scenarios
     }
 
-    with ProcessPoolExecutor(
-        max_workers=max_workers,
-        initializer=_init_worker,
-        initargs=(sv_data, all_codes),
-    ) as pool:
+    if use_gpu:
+        # 预热 GPU 内核（避免 NVRTC 编译时间计入首轮）
+        for ens in ensembles_to_run:
+            _ = run_random_shadow_trial(
+                sv_data=sv_data,
+                num_qubits=num_qubits,
+                pauli_codes=all_codes,
+                ensemble=ens,
+                num_settings=100,
+                shots_per_setting=1,
+                seed=1,
+                device="GPU",
+                batch_size=100,
+                precision=args.precision,
+            )
+
         for ensemble in ensembles_to_run:
             ens_offset = 10_000 if ensemble == "pauli" else 20_000
             for cfg_idx, (num_u, num_m) in enumerate(configs):
                 t0 = time.perf_counter()
-                tasks = [
-                    (
-                        ensemble,
-                        num_u,
-                        num_m,
-                        t,
-                        base_seed + ens_offset + cfg_idx * 1000 + t,
-                    )
-                    for t in range(num_trials)
-                ]
                 evs_all = np.empty((num_trials, len(all_paulis)), dtype=np.float64)
-                for t_idx, est in pool.map(_worker_random_trial, tasks):
-                    evs_all[t_idx] = est
+                for t in range(num_trials):
+                    evs_all[t] = run_random_shadow_trial(
+                        sv_data=sv_data,
+                        num_qubits=num_qubits,
+                        pauli_codes=all_codes,
+                        ensemble=ensemble,
+                        num_settings=num_u,
+                        shots_per_setting=num_m,
+                        seed=base_seed + ens_offset + cfg_idx * 1000 + t,
+                        device="GPU",
+                        batch_size=batch_size,
+                        precision=args.precision,
+                    )
                 dt = time.perf_counter() - t0
-                print(f"[{ensemble:5s} N_U={num_u:6d} x N_M={num_m:4d}] {num_trials} trials done in {dt:.1f}s")
+                print(
+                    f"[{ensemble:5s} N_U={num_u:6d} x N_M={num_m:4d}] "
+                    f"{num_trials} trials done in {dt:.1f}s ({backend}/{args.precision})"
+                )
 
                 for name, _, _ in scenarios:
                     sc = scenario_slices[name]
@@ -198,6 +238,49 @@ def main() -> None:
                         f"    {name:12s}: term_rmse={stats['mean_term_rmse']:.5f}, "
                         f"total_rmse={stats['total_rmse']:.4f}"
                     )
+    else:
+        with ProcessPoolExecutor(
+            max_workers=max_workers,
+            initializer=_init_worker,
+            initargs=(sv_data, all_codes, args.precision, batch_size),
+        ) as pool:
+            for ensemble in ensembles_to_run:
+                ens_offset = 10_000 if ensemble == "pauli" else 20_000
+                for cfg_idx, (num_u, num_m) in enumerate(configs):
+                    t0 = time.perf_counter()
+                    tasks = [
+                        (
+                            ensemble,
+                            num_u,
+                            num_m,
+                            t,
+                            base_seed + ens_offset + cfg_idx * 1000 + t,
+                        )
+                        for t in range(num_trials)
+                    ]
+                    evs_all = np.empty((num_trials, len(all_paulis)), dtype=np.float64)
+                    for t_idx, est in pool.map(_worker_random_trial, tasks):
+                        evs_all[t_idx] = est
+                    dt = time.perf_counter() - t0
+                    print(f"[{ensemble:5s} N_U={num_u:6d} x N_M={num_m:4d}] {num_trials} trials done in {dt:.1f}s")
+
+                    for name, _, _ in scenarios:
+                        sc = scenario_slices[name]
+                        sub_evs = evs_all[:, sc["ids"]]
+                        stats = _summarize_trials(sub_evs, sc["exact_terms"], sc["exact_total"])
+                        random_results[name][ensemble].append(
+                            {
+                                "num_settings": num_u,
+                                "shots_per_setting": num_m,
+                                "actual_total_shots": num_u * num_m,
+                                "runtime_sec_all_trials": round(dt, 2),
+                                **stats,
+                            }
+                        )
+                        print(
+                            f"    {name:12s}: term_rmse={stats['mean_term_rmse']:.5f}, "
+                            f"total_rmse={stats['total_rmse']:.4f}"
+                        )
 
     out_path = ROOT / "data" / "exp_shadow_results.json"
     if only_pauli_merge and out_path.exists():
@@ -273,6 +356,9 @@ def main() -> None:
             "total_budget_target": total_budget,
             "num_trials": num_trials,
             "seed": base_seed,
+            "backend": backend,
+            "precision": args.precision,
+            "batch_size": batch_size,
             "total_elapsed_sec": round(time.perf_counter() - t_start, 2),
             "dense_vs_factorized_4q_check": equiv_check,
             "memory_comparison_10q": mem_benchmarks,

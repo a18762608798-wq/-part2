@@ -13,9 +13,11 @@ from qmeas.estimator.basis import (
     add_meas,
     bind_group_rotation,
     collect_unique_paulis,
+    expand_qwc_groups,
     group_qubitwise,
     rebuild_op_vals,
 )
+from qmeas.estimator.derand import fill_idle_gc_plans, fill_idle_qwc_bases
 from qmeas.estimator.gc import (
     GeneralBasis,
     build_gc_circuit,
@@ -104,9 +106,17 @@ async def run_scenario(
                 "max_reuse": float(reuse_counts[mask].max()),
             }
 
-        # 2) 分组与电路统计
+        # 2) 分组与电路统计（默认启用零 CNOT 空闲自由度补轴 fill_idle_basis=True）
         if mode == "qwc":
-            groups, bases = group_qubitwise([h])
+            groups, raw_bases = group_qubitwise([h])
+            idle_qubits_total = int(sum(b.to_label().count("I") for b in raw_bases))
+            hits_before_idle = int(
+                sum(len(g) for g in expand_qwc_groups(all_paulis, raw_bases))
+            )
+            bases = fill_idle_qwc_bases(all_paulis, raw_bases)
+            hits_after_idle = int(
+                sum(len(g) for g in expand_qwc_groups(all_paulis, bases))
+            )
             qc_p, tx, ty = add_meas(qc.copy(), num_qubits)
             circuits = [
                 bind_group_rotation(qc_p, i, bases, tx, ty) for i in range(len(groups))
@@ -119,8 +129,16 @@ async def run_scenario(
                 int(sum(1 for c in b.to_label() if c in ("X", "Y"))) for b in bases
             ]
         else:
-            groups, plans = group_general_commuting([h])
+            groups, raw_plans = group_general_commuting([h])
+            idle_qubits_total = int(
+                sum(num_qubits - len(p.generators) for p in raw_plans)
+            )
+            hits_before_idle = int(
+                sum(len(ep.paulis) for ep in expand_gc_plans(all_paulis, raw_plans))
+            )
+            plans = fill_idle_gc_plans(all_paulis, raw_plans)
             expanded_plans = expand_gc_plans(all_paulis, plans)
+            hits_after_idle = int(sum(len(ep.paulis) for ep in expanded_plans))
             circuits = [build_gc_circuit(qc, p, measure=True) for p in plans]
             basis = GeneralBasis()
             bases = None
@@ -196,6 +214,10 @@ async def run_scenario(
             "actual_total_shots": actual_total_shots,
             "noiseless_abs_err_off": abs_err_nl_off,
             "noiseless_abs_err_on": abs_err_nl_on,
+            "fill_idle_basis": True,
+            "idle_qubits_total": idle_qubits_total,
+            "compat_hits_before_idle_fill": hits_before_idle,
+            "compat_hits_after_idle_fill": hits_after_idle,
             "mean_reuse_factor": float(reuse_counts.mean()),
             "median_reuse_factor": float(np.median(reuse_counts)),
             "max_reuse_factor": float(reuse_counts.max()),

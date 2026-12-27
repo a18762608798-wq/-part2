@@ -18,46 +18,50 @@
       "mean_cnot_per_group": 0.0,
       "max_cnot_per_group": 0,
       "total_cnot": 0,
-      "mean_1q_per_group": 6.020958083832335,
+      "mean_1q_per_group": 6.380239520958084,
       "max_1q_per_group": 10,
       "shots_per_group": 598,
       "actual_total_shots": 199732,
-      "noiseless_abs_err_off": 9.992007221626409e-16,
-      "noiseless_abs_err_on": 1.3322676295501878e-15,
-      "mean_reuse_factor": 1.162,
+      "noiseless_abs_err_off": 1.1102230246251565e-15,
+      "noiseless_abs_err_on": 1.609823385706477e-15,
+      "fill_idle_basis": true,
+      "idle_qubits_total": 342,
+      "compat_hits_before_idle_fill": 581,
+      "compat_hits_after_idle_fill": 675,
+      "mean_reuse_factor": 1.35,
       "median_reuse_factor": 1.0,
-      "max_reuse_factor": 14.0,
-      "reused_term_fraction": 0.084,
+      "max_reuse_factor": 20.0,
+      "reused_term_fraction": 0.172,
       "reuse_by_weight": {
         "3": {
           "count": 1,
-          "mean_reuse": 14.0,
-          "max_reuse": 14.0
+          "mean_reuse": 20.0,
+          "max_reuse": 20.0
         },
         "4": {
           "count": 7,
-          "mean_reuse": 3.857142857142857,
-          "max_reuse": 7.0
+          "mean_reuse": 6.714285714285714,
+          "max_reuse": 14.0
         },
         "5": {
           "count": 28,
-          "mean_reuse": 2.0,
-          "max_reuse": 4.0
+          "mean_reuse": 2.9642857142857144,
+          "max_reuse": 6.0
         },
         "6": {
           "count": 73,
-          "mean_reuse": 1.2191780821917808,
-          "max_reuse": 3.0
+          "mean_reuse": 1.6164383561643836,
+          "max_reuse": 4.0
         },
         "7": {
           "count": 124,
-          "mean_reuse": 1.032258064516129,
-          "max_reuse": 2.0
+          "mean_reuse": 1.1209677419354838,
+          "max_reuse": 3.0
         },
         "8": {
           "count": 139,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
+          "mean_reuse": 1.0071942446043165,
+          "max_reuse": 2.0
         },
         "9": {
           "count": 90,
@@ -70,12 +74,12 @@
           "max_reuse": 1.0
         }
       },
-      "mean_term_rmse_off": 0.04080360133982864,
-      "mean_term_rmse_on": 0.039546734625715445,
-      "term_rmse_gain": 1.0317818076766296,
-      "total_rmse_off": 0.9198937615520977,
-      "total_rmse_on": 0.897122175004164,
-      "total_rmse_gain": 1.025382926854782
+      "mean_term_rmse_off": 0.040770684678385294,
+      "mean_term_rmse_on": 0.03816012722346517,
+      "term_rmse_gain": 1.0684106066951176,
+      "total_rmse_off": 0.8645112608564198,
+      "total_rmse_on": 0.8368810328950409,
+      "total_rmse_gain": 1.0330157177368413
     },
     "gc": {
       "num_groups": 70,
@@ -85,16 +89,20 @@
       "mean_cnot_per_group": 29.071428571428573,
       "max_cnot_per_group": 38,
       "total_cnot": 2035,
-      "mean_1q_per_group": 36.114285714285714,
+      "mean_1q_per_group": 37.714285714285715,
       "max_1q_per_group": 52,
       "shots_per_group": 2857,
       "actual_total_shots": 199990,
-      "noiseless_abs_err_off": 1.5543122344752192e-15,
-      "noiseless_abs_err_on": 1.5543122344752192e-15,
-      "mean_reuse_factor": 1.046,
+      "noiseless_abs_err_off": 1.4432899320127035e-15,
+      "noiseless_abs_err_on": 1.3322676295501878e-15,
+      "fill_idle_basis": true,
+      "idle_qubits_total": 200,
+      "compat_hits_before_idle_fill": 523,
+      "compat_hits_after_idle_fill": 573,
+      "mean_reuse_factor": 1.146,
       "median_reuse_factor": 1.0,
-      "max_reuse_factor": 2.0,
-      "reused_term_fraction": 0.046,
+      "max_reuse_factor": 3.0,
+      "reused_term_fraction": 0.144,
       "reuse_by_weight": {
         "3": {
           "count": 1,
@@ -108,45 +116,45 @@
         },
         "5": {
           "count": 28,
-          "mean_reuse": 1.1071428571428572,
+          "mean_reuse": 1.2142857142857142,
           "max_reuse": 2.0
         },
         "6": {
           "count": 73,
-          "mean_reuse": 1.0410958904109588,
+          "mean_reuse": 1.1506849315068493,
           "max_reuse": 2.0
         },
         "7": {
           "count": 124,
-          "mean_reuse": 1.0564516129032258,
+          "mean_reuse": 1.153225806451613,
           "max_reuse": 2.0
         },
         "8": {
           "count": 139,
-          "mean_reuse": 1.0359712230215827,
-          "max_reuse": 2.0
+          "mean_reuse": 1.1798561151079137,
+          "max_reuse": 3.0
         },
         "9": {
           "count": 90,
-          "mean_reuse": 1.0444444444444445,
+          "mean_reuse": 1.1,
           "max_reuse": 2.0
         },
         "10": {
           "count": 38,
-          "mean_reuse": 1.0263157894736843,
+          "mean_reuse": 1.0789473684210527,
           "max_reuse": 2.0
         }
       },
-      "mean_term_rmse_off": 0.018658223198469572,
-      "mean_term_rmse_on": 0.018409889860025994,
-      "term_rmse_gain": 1.0134891267862929,
-      "total_rmse_off": 0.4072938120940596,
-      "total_rmse_on": 0.40554071020212396,
-      "total_rmse_gain": 1.0043228752325801
+      "mean_term_rmse_off": 0.01870171998052637,
+      "mean_term_rmse_on": 0.01792753080723728,
+      "term_rmse_gain": 1.043184372773553,
+      "total_rmse_off": 0.39265182310838936,
+      "total_rmse_on": 0.38287299745931935,
+      "total_rmse_gain": 1.0255406511139742
     },
     "basis_compression_ratio": 4.771428571428571,
     "basis_reduction_pct": 79.04191616766467,
-    "rmse_ratio_qwc_over_gc_off": 2.2585507911906584
+    "rmse_ratio_qwc_over_gc_off": 2.201724810577987
   },
   {
     "name": "random_1000",
@@ -167,51 +175,55 @@
       "mean_cnot_per_group": 0.0,
       "max_cnot_per_group": 0,
       "total_cnot": 0,
-      "mean_1q_per_group": 6.2027972027972025,
+      "mean_1q_per_group": 6.559440559440559,
       "max_1q_per_group": 10,
       "shots_per_group": 349,
       "actual_total_shots": 199628,
-      "noiseless_abs_err_off": 6.661338147750939e-16,
-      "noiseless_abs_err_on": 9.992007221626409e-16,
-      "mean_reuse_factor": 1.251,
+      "noiseless_abs_err_off": 5.551115123125783e-16,
+      "noiseless_abs_err_on": 5.551115123125783e-16,
+      "fill_idle_basis": true,
+      "idle_qubits_total": 419,
+      "compat_hits_before_idle_fill": 1251,
+      "compat_hits_after_idle_fill": 1425,
+      "mean_reuse_factor": 1.425,
       "median_reuse_factor": 1.0,
-      "max_reuse_factor": 18.0,
-      "reused_term_fraction": 0.121,
+      "max_reuse_factor": 21.0,
+      "reused_term_fraction": 0.206,
       "reuse_by_weight": {
         "3": {
           "count": 1,
-          "mean_reuse": 18.0,
-          "max_reuse": 18.0
+          "mean_reuse": 21.0,
+          "max_reuse": 21.0
         },
         "4": {
           "count": 11,
-          "mean_reuse": 6.2727272727272725,
-          "max_reuse": 10.0
+          "mean_reuse": 8.363636363636363,
+          "max_reuse": 13.0
         },
         "5": {
           "count": 53,
-          "mean_reuse": 2.660377358490566,
-          "max_reuse": 6.0
+          "mean_reuse": 3.660377358490566,
+          "max_reuse": 8.0
         },
         "6": {
           "count": 167,
-          "mean_reuse": 1.377245508982036,
+          "mean_reuse": 1.748502994011976,
           "max_reuse": 4.0
         },
         "7": {
           "count": 256,
-          "mean_reuse": 1.07421875,
-          "max_reuse": 2.0
+          "mean_reuse": 1.171875,
+          "max_reuse": 3.0
         },
         "8": {
           "count": 258,
-          "mean_reuse": 1.0193798449612403,
-          "max_reuse": 2.0
+          "mean_reuse": 1.054263565891473,
+          "max_reuse": 3.0
         },
         "9": {
           "count": 192,
-          "mean_reuse": 1.0052083333333333,
-          "max_reuse": 2.0
+          "mean_reuse": 1.0,
+          "max_reuse": 1.0
         },
         "10": {
           "count": 62,
@@ -219,12 +231,12 @@
           "max_reuse": 1.0
         }
       },
-      "mean_term_rmse_off": 0.05352791524913939,
-      "mean_term_rmse_on": 0.051045431865471426,
-      "term_rmse_gain": 1.0486328216442653,
-      "total_rmse_off": 1.6588483473213533,
-      "total_rmse_on": 1.6216889806047807,
-      "total_rmse_gain": 1.022913991006287
+      "mean_term_rmse_off": 0.05355364322502815,
+      "mean_term_rmse_on": 0.04931678544889022,
+      "term_rmse_gain": 1.0859110693767504,
+      "total_rmse_off": 1.7783199874463922,
+      "total_rmse_on": 1.6995447397608279,
+      "total_rmse_gain": 1.0463507937405931
     },
     "gc": {
       "num_groups": 120,
@@ -234,16 +246,20 @@
       "mean_cnot_per_group": 30.158333333333335,
       "max_cnot_per_group": 40,
       "total_cnot": 3619,
-      "mean_1q_per_group": 38.24166666666667,
+      "mean_1q_per_group": 39.525,
       "max_1q_per_group": 54,
       "shots_per_group": 1666,
       "actual_total_shots": 199920,
-      "noiseless_abs_err_off": 4.496403249731884e-15,
-      "noiseless_abs_err_on": 4.385380947269368e-15,
-      "mean_reuse_factor": 1.067,
+      "noiseless_abs_err_off": 3.4416913763379853e-15,
+      "noiseless_abs_err_on": 3.3861802251067274e-15,
+      "fill_idle_basis": true,
+      "idle_qubits_total": 219,
+      "compat_hits_before_idle_fill": 1067,
+      "compat_hits_after_idle_fill": 1153,
+      "mean_reuse_factor": 1.153,
       "median_reuse_factor": 1.0,
       "max_reuse_factor": 3.0,
-      "reused_term_fraction": 0.064,
+      "reused_term_fraction": 0.147,
       "reuse_by_weight": {
         "3": {
           "count": 1,
@@ -252,50 +268,50 @@
         },
         "4": {
           "count": 11,
-          "mean_reuse": 1.0909090909090908,
+          "mean_reuse": 1.1818181818181819,
           "max_reuse": 2.0
         },
         "5": {
           "count": 53,
-          "mean_reuse": 1.0566037735849056,
-          "max_reuse": 2.0
+          "mean_reuse": 1.150943396226415,
+          "max_reuse": 3.0
         },
         "6": {
           "count": 167,
-          "mean_reuse": 1.1077844311377245,
+          "mean_reuse": 1.18562874251497,
           "max_reuse": 3.0
         },
         "7": {
           "count": 256,
-          "mean_reuse": 1.03515625,
-          "max_reuse": 2.0
+          "mean_reuse": 1.1171875,
+          "max_reuse": 3.0
         },
         "8": {
           "count": 258,
-          "mean_reuse": 1.0813953488372092,
+          "mean_reuse": 1.1395348837209303,
           "max_reuse": 3.0
         },
         "9": {
           "count": 192,
-          "mean_reuse": 1.0416666666666667,
-          "max_reuse": 2.0
+          "mean_reuse": 1.171875,
+          "max_reuse": 3.0
         },
         "10": {
           "count": 62,
-          "mean_reuse": 1.1129032258064515,
+          "mean_reuse": 1.2096774193548387,
           "max_reuse": 2.0
         }
       },
-      "mean_term_rmse_off": 0.02445896918902006,
-      "mean_term_rmse_on": 0.023984278740277438,
-      "term_rmse_gain": 1.0197917333217723,
-      "total_rmse_off": 0.7865827856070818,
-      "total_rmse_on": 0.7611130849613778,
-      "total_rmse_gain": 1.0334637534802027
+      "mean_term_rmse_off": 0.024424818183597336,
+      "mean_term_rmse_on": 0.023373817516052147,
+      "term_rmse_gain": 1.0449648700655512,
+      "total_rmse_off": 0.7653283136792467,
+      "total_rmse_on": 0.7347530371167138,
+      "total_rmse_gain": 1.04161299786186
     },
     "basis_compression_ratio": 4.766666666666667,
     "basis_reduction_pct": 79.02097902097903,
-    "rmse_ratio_qwc_over_gc_off": 2.108930398268327
+    "rmse_ratio_qwc_over_gc_off": 2.323604073782766
   },
   {
     "name": "local_12body",
@@ -316,34 +332,38 @@
       "mean_cnot_per_group": 0.0,
       "max_cnot_per_group": 0,
       "total_cnot": 0,
-      "mean_1q_per_group": 5.7,
-      "max_1q_per_group": 8,
+      "mean_1q_per_group": 6.8,
+      "max_1q_per_group": 10,
       "shots_per_group": 20000,
       "actual_total_shots": 200000,
-      "noiseless_abs_err_off": 7.327471962526033e-15,
-      "noiseless_abs_err_on": 6.217248937900877e-15,
-      "mean_reuse_factor": 1.48,
-      "median_reuse_factor": 1.0,
-      "max_reuse_factor": 4.0,
-      "reused_term_fraction": 0.38,
+      "noiseless_abs_err_off": 5.551115123125783e-15,
+      "noiseless_abs_err_on": 6.439293542825908e-15,
+      "fill_idle_basis": true,
+      "idle_qubits_total": 13,
+      "compat_hits_before_idle_fill": 148,
+      "compat_hits_after_idle_fill": 172,
+      "mean_reuse_factor": 1.72,
+      "median_reuse_factor": 2.0,
+      "max_reuse_factor": 5.0,
+      "reused_term_fraction": 0.56,
       "reuse_by_weight": {
         "1": {
           "count": 6,
-          "mean_reuse": 2.8333333333333335,
-          "max_reuse": 4.0
+          "mean_reuse": 3.5,
+          "max_reuse": 5.0
         },
         "2": {
           "count": 94,
-          "mean_reuse": 1.3936170212765957,
-          "max_reuse": 3.0
+          "mean_reuse": 1.6063829787234043,
+          "max_reuse": 4.0
         }
       },
-      "mean_term_rmse_off": 0.0069164552358434075,
-      "mean_term_rmse_on": 0.0060502567293889255,
-      "term_rmse_gain": 1.1431672316063797,
-      "total_rmse_off": 0.06956417342579148,
-      "total_rmse_on": 0.06174829186440887,
-      "total_rmse_gain": 1.1265764821243194
+      "mean_term_rmse_off": 0.006908326652363489,
+      "mean_term_rmse_on": 0.005674373637682603,
+      "term_rmse_gain": 1.2174606561835128,
+      "total_rmse_off": 0.0699052292236478,
+      "total_rmse_on": 0.05666005999179179,
+      "total_rmse_gain": 1.2337655349072132
     },
     "gc": {
       "num_groups": 10,
@@ -353,37 +373,41 @@
       "mean_cnot_per_group": 7.4,
       "max_cnot_per_group": 9,
       "total_cnot": 74,
-      "mean_1q_per_group": 10.0,
+      "mean_1q_per_group": 10.7,
       "max_1q_per_group": 14,
       "shots_per_group": 20000,
       "actual_total_shots": 200000,
-      "noiseless_abs_err_off": 4.218847493575595e-15,
-      "noiseless_abs_err_on": 3.3306690738754696e-15,
-      "mean_reuse_factor": 1.42,
+      "noiseless_abs_err_off": 1.9984014443252818e-15,
+      "noiseless_abs_err_on": 1.1102230246251565e-15,
+      "fill_idle_basis": true,
+      "idle_qubits_total": 19,
+      "compat_hits_before_idle_fill": 142,
+      "compat_hits_after_idle_fill": 154,
+      "mean_reuse_factor": 1.54,
       "median_reuse_factor": 1.0,
       "max_reuse_factor": 4.0,
-      "reused_term_fraction": 0.33,
+      "reused_term_fraction": 0.41,
       "reuse_by_weight": {
         "1": {
           "count": 6,
-          "mean_reuse": 2.6666666666666665,
+          "mean_reuse": 3.0,
           "max_reuse": 4.0
         },
         "2": {
           "count": 94,
-          "mean_reuse": 1.3404255319148937,
+          "mean_reuse": 1.446808510638298,
           "max_reuse": 3.0
         }
       },
-      "mean_term_rmse_off": 0.006852899208052076,
-      "mean_term_rmse_on": 0.006099741991498908,
-      "term_rmse_gain": 1.1234736186551544,
-      "total_rmse_off": 0.072071926021827,
-      "total_rmse_on": 0.06675010157525911,
-      "total_rmse_gain": 1.0797275857410893
+      "mean_term_rmse_off": 0.006904122971361782,
+      "mean_term_rmse_on": 0.005954101677721067,
+      "term_rmse_gain": 1.1595574521670473,
+      "total_rmse_off": 0.0755119497491083,
+      "total_rmse_on": 0.06734362346163933,
+      "total_rmse_gain": 1.1212932400663274
     },
     "basis_compression_ratio": 1.0,
     "basis_reduction_pct": 0.0,
-    "rmse_ratio_qwc_over_gc_off": 0.9652048622194992
+    "rmse_ratio_qwc_over_gc_off": 0.9257505528053629
   }
 ]

@@ -356,6 +356,16 @@ def plot_fig2_highweight_comparison() -> None:
                         dx = -0.028
                     elif m_i == 4:
                         dx = 0.028
+                elif ax is axes[2]:
+                    if m_i == 1:
+                        dx = -0.028
+                    elif m_i == 2:
+                        dx = 0.018
+                        ymul = 1.16
+                    elif m_i == 3:
+                        dx = -0.022
+                    elif m_i == 4:
+                        dx = 0.022
                 ax.text(
                     bar.get_x() + bar.get_width() / 2 + dx,
                     val * ymul,
@@ -539,12 +549,14 @@ def plot_fig3_local_comparison() -> None:
     ax2.annotate(
         f"{h_tot[-1]:.4f}",
         xy=(nus[-1], h_tot[-1]),
-        xytext=(-6, -14),
+        xytext=(-6, -22),
         textcoords="offset points",
         ha="right",
         fontsize=7.3,
         fontweight="bold",
         color=C_HAAR,
+        bbox={"boxstyle": "round,pad=0.12", "fc": "white", "ec": "none", "alpha": 0.85},
+        zorder=8,
     )
     ax2.annotate(
         f"{q_tot:.4f}",
