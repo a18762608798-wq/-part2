@@ -52,7 +52,7 @@ def sample_random_pauli_hamiltonian(
 
 
 def build_all_to_all_1_2_body(num_qubits: int = 10) -> SparsePauliOp:
-    """构造全连接 1-body + 2-body 局域哈密顿量（10 比特下共 30 + 405 = 435 项，系数全为 1）。"""
+    """构造全连接 1-body + 2-body 局域算符全池（10 比特下共 30 + 405 = 435 项）。"""
     labels: list[str] = []
     for i in range(num_qubits):
         for p in ("X", "Y", "Z"):
@@ -69,3 +69,17 @@ def build_all_to_all_1_2_body(num_qubits: int = 10) -> SparsePauliOp:
                     labels.append("".join(arr))
     labels.sort()
     return SparsePauliOp(labels, coeffs=np.ones(len(labels), dtype=float))
+
+
+def sample_random_1_2_body(
+    num_qubits: int = 10,
+    num_terms: int = 100,
+    seed: int = 2026,
+) -> SparsePauliOp:
+    """从全部 1-body + 2-body 局域 Pauli 算符池中无放回均匀随机抽取 num_terms 项，系数全为 1。"""
+    full_labels = list(build_all_to_all_1_2_body(num_qubits).paulis.to_labels())
+    if not (1 <= num_terms <= len(full_labels)):
+        raise ValueError(f"num_terms 必须在 [1, {len(full_labels)}] 范围内")
+    rng = np.random.default_rng(seed)
+    chosen = sorted(rng.choice(full_labels, size=num_terms, replace=False).tolist())
+    return SparsePauliOp(chosen, coeffs=np.ones(num_terms, dtype=float))

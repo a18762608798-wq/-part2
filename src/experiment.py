@@ -24,8 +24,8 @@ from qmeas.estimator.gc import (
 )
 
 from .models import (
-    build_all_to_all_1_2_body,
     build_brickwall_state,
+    sample_random_1_2_body,
     sample_random_pauli_hamiltonian,
 )
 
@@ -36,7 +36,7 @@ async def run_scenario(
     h: SparsePauliOp,
     qc: QuantumCircuit,
     total_budget: int = 200_000,
-    num_trials: int = 30,
+    num_trials: int = 200,
     seed: int = 2026,
 ) -> dict:
     """在指定初态与哈密顿量上，运行 QWC / GC 统一口径对比（含关/开跨组复用）。"""
@@ -52,11 +52,14 @@ async def run_scenario(
     nontrivial_count = int(np.sum(np.abs(exact_term_evs) > 1e-3))
     max_abs_term_ev = float(np.max(np.abs(exact_term_evs)))
 
-    sim = AerSimulator(method="statevector")
+    num_qubits = qc.num_qubits
+    dim = 1 << num_qubits
+    bit_labels = [format(b, f"0{num_qubits}b") for b in range(dim)]
+
     out: dict = {
         "name": name,
         "label": label,
-        "num_qubits": qc.num_qubits,
+        "num_qubits": num_qubits,
         "num_terms": len(h),
         "mean_pauli_weight": float(weights.mean()),
         "exact_total": exact_total,
@@ -67,7 +70,7 @@ async def run_scenario(
     }
 
     for mode in ("qwc", "gc"):
-        # 1) 无采样精确校验（关 / 开复用）
+        # 1) 无采样精确校验（关 / 开复用，经由 qmeas.estimator 官方路径）
         nl_off = await run_estimator(
             EstimatorConfig(
                 qc=qc,
@@ -104,7 +107,7 @@ async def run_scenario(
         # 2) 分组与电路统计
         if mode == "qwc":
             groups, bases = group_qubitwise([h])
-            qc_p, tx, ty = add_meas(qc.copy(), qc.num_qubits)
+            qc_p, tx, ty = add_meas(qc.copy(), num_qubits)
             circuits = [
                 bind_group_rotation(qc_p, i, bases, tx, ty) for i in range(len(groups))
             ]
@@ -129,6 +132,14 @@ async def run_scenario(
         shots_per_group = max(1, total_budget // num_groups)
         actual_total_shots = shots_per_group * num_groups
 
+        # 预先精确计算每组测量线路的 Born 概率分布（与重复跑 Aer statevector 严格同分布）
+        probs_list = []
+        for circ in circuits:
+            c_no_meas = circ.remove_final_measurements(inplace=False)
+            p_vec = np.abs(Statevector.from_instruction(c_no_meas).data) ** 2
+            p_vec /= p_vec.sum()
+            probs_list.append(p_vec)
+
         # 3) num_trials 轮等预算共享采样：同时评估关/开跨组复用
         total_errs_off = np.zeros(num_trials, dtype=float)
         total_errs_on = np.zeros(num_trials, dtype=float)
@@ -136,11 +147,13 @@ async def run_scenario(
         term_sq_errs_on = np.zeros(len(all_paulis), dtype=float)
 
         seed_offset = 4000 if mode == "qwc" else 5000
+        rng = np.random.default_rng(seed + seed_offset)
         for t in range(num_trials):
-            res = sim.run(
-                circuits, shots=shots_per_group, seed_simulator=seed + seed_offset + t
-            ).result()
-            hists = [res.get_counts(i) for i in range(num_groups)]
+            hists = []
+            for p_vec in probs_list:
+                cnts = rng.multinomial(shots_per_group, p_vec)
+                nz = np.nonzero(cnts)[0]
+                hists.append({bit_labels[idx]: int(cnts[idx]) for idx in nz})
 
             ev_off = {}
             if mode == "qwc":
@@ -209,7 +222,7 @@ async def run_scenario(
 async def run_unified_benchmark(
     num_qubits: int = 10,
     total_budget: int = 200_000,
-    num_trials: int = 30,
+    num_trials: int = 200,
     seed: int = 2026,
 ) -> list[dict]:
     """运行论文第 3 节的全部三个 10 比特测试实例。"""
@@ -227,8 +240,8 @@ async def run_unified_benchmark(
         ),
         (
             "local_12body",
-            "全连接 1+2-body (L=435)",
-            build_all_to_all_1_2_body(num_qubits),
+            "随机 1+2-body (L=100)",
+            sample_random_1_2_body(num_qubits, num_terms=100, seed=seed),
         ),
     ]
 

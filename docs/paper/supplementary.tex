@@ -1,0 +1,83 @@
+% Communications Physics 中文补充材料，文献库和主稿共用
+% 从 docs/paper/ 运行 latexmk -xelatex -bibtex supplementary.tex
+% https://www.nature.com/commsphys/submit/formatting-guidelines
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=25mm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{authblk}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{xurl}
+
+\usepackage{xeCJK}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\setCJKmainfont[Path=../../assets/fonts/noto-serif-cjk/,
+  BoldFont=NotoSerifCJKsc-Bold.otf,
+  ItalicFont=NotoSerifCJKsc-Regular.otf]{NotoSerifCJKsc-Regular.otf}
+\setCJKmonofont[Path=../../assets/fonts/noto-serif-cjk/]{NotoSerifCJKsc-Regular.otf}
+
+\usepackage[font=normalsize,labelfont=bf,labelsep=period]{caption}
+\usepackage[numbers,square,sort&compress]{natbib}
+\usepackage[
+  unicode=true,
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  bookmarksnumbered=true
+]{hyperref}
+
+\newcommand{\eprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{补充材料\\[1ex]\large Pauli 算符的对易分组与联合测量}
+\author{韩懿杰}
+\date{}
+
+\begin{document}
+\maketitle
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{10 比特线性 Pauli 期望后处理中稠密影子构造与无矩阵流式因式分解的资源对比。}对比直接构造并缓存全部 $N_U$ 个 $2^{10}\times 2^{10}$ 复数稠密影子密度矩阵（单 setting 占 $16\,\mathrm{MB}$）的常规实现与本文无矩阵逐比特因式分解流式实现（\texttt{src/shadow.py}，批大小 $B=2000$、同时评估全部三个实例的 $1600$ 条 Pauli 串）的峰值内存与 32 核并行 200 轮实测耗时；4 比特砖墙态上两者最大逐项偏差分别为 $6.11\times 10^{-16}$（随机 Pauli）与 $1.11\times 10^{-15}$（随机 Haar）。}
+\label{tab:S1}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+电路数 $N_U$ & 稠密影子理论内存 & 流式峰值内存 & 压缩倍率 & 200 轮耗时（Pauli / Haar） \\
+\midrule
+200     & 3.13\,GB     & 4.79\,MB  & $668\times$    & 0.4\,s / 4.9\,s \\
+2,000   & 31.25\,GB    & 47.53\,MB & $673\times$    & 2.0\,s / 6.7\,s \\
+20,000  & 312.50\,GB   & 47.53\,MB & $6{,}733\times$  & 19.3\,s / 25.3\,s \\
+200,000 & 3,125.00\,GB & 47.53\,MB & $67{,}333\times$ & 192.3\,s / 203.6\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{补充说明 1：线性 Pauli 期望的无矩阵流式经典影子实现}
+
+在面向纯度与多副本非线性泛函的随机测量后处理中，常规做法往往为每个测量 setting 显式构造并缓存完整的 $2^n\times 2^n$ 稠密影子算符~\cite{huang2020,elben2023}，导致内存随 $O(N_U\cdot 4^n)$ 指数增长（10 比特 $N_U=200{,}000$ 时理论存储需求达 $3.1\,\mathrm{TB}$）。
+
+然而，当目标仅限于估计线性 Pauli 期望 $\mathrm{Tr}(P\hat{\rho})$ 时，完全无需构造任何 $2^n\times 2^n$ 密度矩阵。利用单比特直积结构 $\mathrm{Tr}\big(\bigotimes_k P_k\hat{\rho}_k\big)=\prod_k\mathrm{Tr}(P_k\hat{\rho}_k)$，每条 Pauli 串在单个 setting 下的贡献可直接分解为非恒等位上的标量连乘；同时，同一 setting 下全部 $N_M$ 发读出共享相同的单比特旋转轴几何因子，可提到 $N_M$ 次采样奇偶均值之外，按批流式累加并即算即弃。如表~\ref{tab:S1} 所示，该无矩阵流式实现（\path{src/shadow.py}）在 4 比特砖墙态校验中与显式稠密影子偏差不超过 $1.11\times 10^{-15}$（数学严格等价），10 比特下峰值内存恒定在 $47.53\,\mathrm{MB}$（压缩逾 $6.7\times 10^4$ 倍；纯后处理不含态矢模拟时不足 $1\,\mathrm{MB}$），32 核并行完成 $T=200$ 轮全量 $200{,}000$ 独立电路实验仅需 $192.3\,\mathrm{s}$（Pauli）与 $203.6\,\mathrm{s}$（Haar）。去随机化 Pauli 测量~\cite{huang2021} 在离线生成测量基并合并重复基后直接按直方图兼容汇总恢复期望，经典内存与耗时均与 QWC 复用同量级。原始统计数据保存于 \path{data/exp_shadow_results.json}。
+
+\bibliographystyle{naturemag}
+\bibliography{references}
+
+\end{document}

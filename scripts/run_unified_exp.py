@@ -19,7 +19,7 @@ async def main() -> None:
     results = await run_unified_benchmark(
         num_qubits=10,
         total_budget=200_000,
-        num_trials=30,
+        num_trials=200,
         seed=2026,
     )
 

@@ -1,0 +1,15 @@
+[deps]
+matplotlib = ""
+numpy = ""
+python = ">=3.10"
+qiskit = ""
+
+[deps.qiskit-aer]
+channel = "conda-forge"
+
+[pip.deps]
+quarkstudio = ""
+
+[pip.deps.qmeas]
+version = "@ file:///srv/projects/users/dell/package/qmeas"
+editable = true
