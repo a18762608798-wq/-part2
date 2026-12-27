@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import shutil
+import subprocess
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -36,6 +38,7 @@ mpl.rcParams.update(
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = REPO_ROOT / "data" / "exp_unified_results.json"
 SHADOW_DATA_PATH = REPO_ROOT / "data" / "exp_shadow_results.json"
+MPS_SCALING_PATH = REPO_ROOT / "data" / "exp_qwc_mps_scaling.json"
 FIG_DIR = REPO_ROOT / "figs"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -52,6 +55,17 @@ def save_fig(fig: plt.Figure, stem: str) -> None:
     pdf_path = FIG_DIR / f"{stem}.pdf"
     png_path = FIG_DIR / f"{stem}.png"
     fig.savefig(pdf_path, bbox_inches="tight", dpi=300)
+    # 部分 Matplotlib 版本会将 Noto CJK 的 CFF 字体标为 TrueType。
+    # 用 Cairo 重新嵌入字形，保留矢量线条和可检索的图中文字。
+    converter = shutil.which("pdftocairo")
+    if converter:
+        result = subprocess.run(
+            [converter, "-pdf", "-", "-"], input=pdf_path.read_bytes(),
+            capture_output=True, check=True,
+        )
+        if not result.stdout.startswith(b"%PDF-"):
+            raise ValueError(f"未生成有效的 PDF 图件 {stem}")
+        pdf_path.write_bytes(result.stdout)
     fig.savefig(png_path, bbox_inches="tight", dpi=200)
     plt.close(fig)
     print(f"Saved: {pdf_path.name} / {png_path.name}")
@@ -224,7 +238,7 @@ def plot_fig2_highweight_comparison() -> None:
 
     x = np.arange(2)
 
-    # ── (a) 互异测量电路数（对确定性三方案对比；注明随机 Haar 为 2e5） ──
+    # ── (a) 互异测量电路数（对确定性三方案对比；随机方案注明抽基次数） ──
     ax0 = axes[0]
     w0 = 0.23
     offs0 = np.array([-w0, 0.0, w0])
@@ -263,7 +277,7 @@ def plot_fig2_highweight_comparison() -> None:
     ax0.text(
         0.5,
         0.92,
-        "注：随机 Pauli / Haar 单发配置为 $2\\times 10^5$ 电路",
+        "随机 Pauli / Haar 各抽基 $2\\times 10^5$ 次",
         transform=ax0.transAxes,
         ha="center",
         va="top",
@@ -478,7 +492,7 @@ def plot_fig3_local_comparison() -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    # ── (c) 随机 Pauli & 随机 Haar 随电路种类数 N_U 的总期望 RMSE 折中曲线 ──
+    # ── (c) 随机 Pauli & 随机 Haar 随抽基次数 N_U 的总期望 RMSE 折中曲线 ──
     ax2 = axes[2]
     nus = np.array([e["num_settings"] for e in s_loc["random_haar"]], dtype=float)
     p_tot = np.array([e["total_rmse"] for e in s_loc["random_pauli"]], dtype=float)
@@ -581,9 +595,9 @@ def plot_fig3_local_comparison() -> None:
     ax2.set_yscale("log")
     ax2.set_xlim(5.5, 380_000)
     ax2.set_ylim(0.042, 0.68)
-    ax2.set_xlabel("互异测量电路数 $N_U$（对数坐标）", fontsize=8.5)
+    ax2.set_xlabel("测量基数（随机方案按抽基次数计）", fontsize=8.5)
     ax2.set_ylabel("总期望估计 RMSE（对数）", fontsize=8.8)
-    ax2.set_title("(c) 互异电路数 $N_U$ 与精度折中", fontsize=9.3, fontweight="bold", pad=8)
+    ax2.set_title("(c) 测量基数与总期望误差", fontsize=9.3, fontweight="bold", pad=8)
     ax2.grid(True, which="both", ls="--", alpha=0.28)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
@@ -601,8 +615,77 @@ def plot_fig3_local_comparison() -> None:
     save_fig(fig, "fig3_local_comparison")
 
 
+def plot_fig4_mps_scaling() -> None:
+    """图 4：10–50 比特局域低权重（固定 23% 1+2-body 占比）GPU-MPS 尺度扩展对比。"""
+    raw = json.loads(MPS_SCALING_PATH.read_text(encoding="utf-8"))
+    rows = raw["scaling"]
+
+    ns = np.array([r["num_qubits"] for r in rows])
+    qwc = [r["qwc"] for r in rows]
+    labels = [f"{n}\n({r['num_terms']})" for n, r in zip(ns, rows)]
+    fig, (counts, terms, totals) = plt.subplots(1, 3, figsize=(12.8, 3.95))
+    fig.subplots_adjust(wspace=0.46)
+    for ax in (counts, terms, totals):
+        ax.set_xticks(ns)
+        ax.set_xticklabels(labels, fontsize=8.5)
+        ax.set_xlim(ns[0] - 4.5, ns[-1] + 4.5)
+        ax.tick_params(axis="y", labelsize=8.5)
+        ax.grid(axis="y", ls="--", alpha=0.3)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+
+    counts.set_title("(a) QWC 电路数与复用倍率", fontsize=10, fontweight="bold", pad=10)
+    groups = [q["num_groups"] for q in qwc]
+    counts.bar(ns, groups, width=5.6, color=C_QWC, zorder=3)
+    counts.set_ylim(0, 34)
+    counts.set_ylabel("测量电路数", color=C_QWC, fontsize=9)
+    counts.tick_params(axis="y", labelcolor=C_QWC)
+    for x, count in zip(ns, groups):
+        counts.text(x, count / 2, str(count), ha="center", va="center",
+                    fontsize=9, fontweight="bold", color="white", zorder=4)
+
+    reuse = counts.twinx()
+    factors = [q["mean_reuse_factor"] for q in qwc]
+    reuse.plot(ns, factors, marker="D", lw=1.8, markersize=5, color=C_GC)
+    reuse.set_ylim(0, 3.1)
+    reuse.tick_params(axis="y", labelcolor=C_GC, labelsize=8.5)
+    reuse.spines["top"].set_visible(False)
+    for x, factor in zip(ns, factors):
+        reuse.annotate(f"{factor:.2f}×", xy=(x, factor), xytext=(0, 7),
+                       textcoords="offset points", ha="center", va="bottom",
+                       fontsize=8, fontweight="bold", color=C_GC)
+
+    series = [
+        ("qwc", "QWC 复用与补轴", C_QWC, "^", "-"),
+        ("derandomized_m100", "去随机化 Pauli", C_DERAND, "*", "-"),
+        ("random_pauli_200kx1", "随机 Pauli", C_PAULI, "o", "--"),
+        ("random_haar_200kx1", "随机 Haar", C_HAAR, "s", ":"),
+    ]
+    for ax, key, scale in ((terms, "mean_term_rmse", 1000), (totals, "total_rmse", 1)):
+        for method, label, color, marker, style in series:
+            values = [scale * r[method][key] for r in rows]
+            ax.plot(ns, values, label=label, marker=marker, color=color, ls=style,
+                    lw=1.8, markersize=8 if marker == "*" else 5.5,
+                    zorder=5 if style == "-" else 4)
+    terms.set_title(r"(b) 逐项平均 RMSE（$\times 10^{-3}$）", fontsize=10, fontweight="bold", pad=10)
+    terms.set_xlabel("量子比特数 $n$（哈密顿量项数 $L$）", fontsize=9, labelpad=6)
+    terms.set_ylim(5.0, 7.1)
+    bound = 1000 * np.sqrt(9 / raw["meta"]["total_budget"])
+    terms.axhline(bound, color=C_GRAY, ls="-.", lw=1)
+    terms.text(ns[0] - 2, bound + 0.08, r"两体项参考线 $3/\sqrt{N_{\mathrm{tot}}}$",
+               fontsize=8, color=C_GRAY, va="bottom")
+    totals.set_title("(c) 总期望 RMSE", fontsize=10, fontweight="bold", pad=10)
+    totals.set_ylim(0, 1.1 * max(r[m]["total_rmse"] for r in rows for m, *_ in series))
+    handles, names = terms.get_legend_handles_labels()
+    fig.legend(handles, names, loc="lower center", ncol=4, frameon=False,
+               fontsize=9, bbox_to_anchor=(0.51, -0.14))
+    save_fig(fig, "fig4_mps_scaling")
+
+
 def plot_all_figures() -> None:
-    """绘制全部三张论文正文插图并输出到 figs/ 目录。"""
+    """绘制全部四张论文正文插图并输出到 figs/ 目录。"""
     plot_fig1_brickwall_circuit()
     plot_fig2_highweight_comparison()
     plot_fig3_local_comparison()
+    if MPS_SCALING_PATH.exists():
+        plot_fig4_mps_scaling()

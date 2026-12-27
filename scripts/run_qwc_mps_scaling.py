@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """大尺度 1+2-body 局域低权重哈密顿量（n=10..50，固定 23% 空间占比）GPU-MPS 尺度扩展实验。
 
-全部电路构造、分组、补轴与 GPU 批处理右正交 MPS 条件采样直接委托 qmeas（零代码重写）：
+分组、补轴与 GPU 批处理右正交 MPS 条件采样由 qmeas 完成。
   - 对比方案（全部 0-CNOT 单比特方案，GC 保持 10 比特基准不变）：
     1. QWC（跨组复用 + 零 CNOT 空闲补轴）
-    2. 去随机化 Pauli（M=100, 200）
+    2. 去随机化 Pauli（M=100）
     3. 随机正交 Pauli（N_U=200,000 x 1）
     4. 随机单比特 Haar（N_U=200,000 x 1）
 """
@@ -58,7 +58,7 @@ def main() -> None:
     density = 100.0 / 435.0
     qubit_list = [10, 20, 30, 40, 50]
     total_budget = 200_000
-    num_trials = 50
+    num_trials = 200
     base_seed = 2026
 
     # GPU 内核预热

@@ -61,7 +61,7 @@
 \renewcommand{\arraystretch}{1.20}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrr@{}}
 \toprule
-电路数 $N_U$ & 稠密影子理论内存 & 流式峰值内存 & 压缩倍率 & GPU FP32 200 轮耗时（Pauli / Haar） \\
+抽基次数 $N_U$ & 稠密影子理论内存 & 流式峰值内存 & 压缩倍率 & GPU FP32 200 轮耗时（Pauli / Haar） \\
 \midrule
 200     & 3.13\,GB     & 4.79\,MB  & $668\times$    & 3.6\,s / 3.4\,s \\
 2,000   & 31.25\,GB    & 47.53\,MB & $673\times$    & 3.6\,s / 3.9\,s \\
@@ -77,8 +77,51 @@
 
 然而，当目标仅限于估计线性 Pauli 期望 $\mathrm{Tr}(P\hat{\rho})$ 时，完全无需构造任何 $2^n\times 2^n$ 密度矩阵。利用单比特直积结构 $\mathrm{Tr}\big(\bigotimes_k P_k\hat{\rho}_k\big)=\prod_k\mathrm{Tr}(P_k\hat{\rho}_k)$，每条 Pauli 串在单个 setting 下的贡献可直接分解为非恒等位上的标量连乘；同时，同一 setting 下全部 $N_M$ 发读出共享相同的单比特旋转轴几何因子，可提到 $N_M$ 次采样奇偶均值之外，按批流式累加并即算即弃。如表~\ref{tab:S1} 所示，该无矩阵流式实现在 4 比特砖墙态双精度校验中与显式稠密影子偏差不超过 $1.11\times 10^{-15}$（数学严格等价），10 比特 $B=2000$ 下峰值内存恒定在 $47.53\,\mathrm{MB}$（压缩逾 $6.7\times 10^4$ 倍；纯后处理不含态矢模拟时不足 $1\,\mathrm{MB}$）。
 
-进一步在单卡 NVIDIA RTX PRO 4000 Blackwell 上采用 CuPy 全显存驻留批处理（$B=20{,}000$）并对比 FP64 与 FP32 精度：因单比特态矢演化属于显存带宽受限运算，FP32 将显存流量减半并带来 $2.0\times\sim 2.3\times$ 端到端加速，200 轮全量 $200{,}000$ 独立电路实验总耗时由 32 核 CPU 的 $192.3\,\mathrm{s} / 203.6\,\mathrm{s}$ 分别压缩至 $30.9\,\mathrm{s}$（Pauli）与 $48.3\,\mathrm{s}$（Haar）；与此同时，一阶线性 Pauli 期望对 FP32 约 $10^{-7}$ 量级的 Born 概率舍入极不敏感（10 比特纯后处理偏差 $\le 3.4\times 10^{-6}$，较统计散粒噪声低 $4\sim 5$ 个数量级，与 FP64 多轮统计 RMSE 完全不可区分）。去随机化 Pauli 测量~\cite{huang2021} 在离线生成测量基并合并重复基后直接按直方图兼容汇总恢复期望，经典内存与耗时均与 QWC 复用同量级。原始统计数据保存于 \path{data/exp_shadow_results.json}，GPU 双/单精度基准数据保存于 \path{data/bench_gpu_precision.json}。
+在 NVIDIA RTX PRO 4000 Blackwell 上，10 比特态矢模拟每轮抽基 $200{,}000$ 次，每次测量一发，批大小为 $20{,}000$。随机 Pauli 与 Haar 的单轮耗时分别从 FP64 的 $0.233$ 和 $0.406$ 秒降至 FP32 的 $0.115$ 和 $0.174$ 秒。在局域模型的 30 轮对照中，随机 Pauli 的逐项平均 RMSE 分别为 $0.006512$ 和 $0.006513$，随机 Haar 分别为 $0.006392$ 和 $0.006393$。这些精度对照仅针对态矢模拟。去随机化 Pauli~\cite{huang2021} 在离线合并重复基后，按兼容基汇总读出。相关数据见 \path{data/exp_shadow_results.json} 和 \path{data/bench_gpu_precision.json}。
 
+\section*{补充说明 2\quad 右正交 MPS 的批量条件采样}
+
+50 比特的单精度复数态矢占 $2^{50}\times 8$ 字节，即 $8\,\mathrm{PiB}$。本文初态线路对每个链上切分仅施加一次跨切分的 $\mathrm{CNOT}$。该门可写为两个直积算符之和，因此从乘积态出发，每个切分的 Schmidt 秩至多为 $2$。五个实例实际得到的最大 MPS 键维均为 $\chi=2$。
+
+在第 $k$ 个比特上，设右正交 MPS 的两个矩阵为 $A^{[k],s}\in\mathbb C^{\chi_k\times\chi_{k+1}}$，$s=0,1$。施加单比特幺正门 $U_k$ 后，矩阵的维数保持不变。由 $U_k^\dagger U_k=I$ 得
+\begin{equation}
+ \widetilde A^{[k],b}=\sum_s (U_k)_{bs} A^{[k],s},\qquad
+ \sum_b\widetilde A^{[k],b}(\widetilde A^{[k],b})^\dagger
+ =\sum_s A^{[k],s}(A^{[k],s})^\dagger=I_{\chi_k}.
+\end{equation}
+因此只需对初态做一次右正交化。对每条采样轨迹，从左边界 $v=(1)$ 出发，依次计算 $w_s=v\widetilde A^{[k],s}$。右侧未测量部分收缩为单位阵，故
+\begin{equation}
+ p(b_k=s\mid b_0,\ldots,b_{k-1})=
+ \frac{\|w_s\|^2}{\|w_0\|^2+\|w_1\|^2},\qquad
+ v\leftarrow\frac{w_{b_k}}{\|w_{b_k}\|}.
+\end{equation}
+每次按此概率抽取 $b_k$ 后更新 $v$，直至得到完整比特串。对 $B$ 组基、每基 $N_M$ 发，采样计算量为 $O(BN_Mn\chi^2)$，轨迹边界向量所需空间为 $O(BN_M\chi)$，另需存储换基参数、局域张量和分块后处理的中间量。
+
+\textbf{数值精度}\enspace \texttt{qmeas.random.mps} 用双精度构造 MPS，奇异值相对阈值为 $10^{-12}$，未预设最大键维。10 比特初态与直接态矢计算相比，振幅和 $100$ 条局域 Pauli 期望的最大绝对偏差分别为 $1.62\times10^{-16}$ 和 $6.66\times10^{-16}$。这两项校验针对双精度构造和收缩。实际 GPU 条件采样采用 FP32，QWC 和去随机化方案用 FP64 累加奇偶和，随机影子在 GPU 上用 FP32 累加。各轮输出转为双精度后统计 RMSE。
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{单卡 GPU 上各方案完成 200 轮 MPS 采样与期望回收的耗时（秒）。}计时不含初态构造、参考值收缩、分组与测量基优化。随机 Pauli 和 Haar 每轮各抽基 $200{,}000$ 次，批大小为 $20{,}000$。}
+\label{tab:mps-time}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$n$ & $L$ & QWC & 去随机化 Pauli & 随机 Pauli & 随机 Haar \\
+\midrule
+10 & 100  & 0.791 & 0.734 &  8.23 &   9.35 \\
+20 & 407  & 1.624 & 1.563 & 16.30 &  19.48 \\
+30 & 921  & 2.443 & 2.437 & 22.56 &  30.49 \\
+40 & 1641 & 3.234 & 3.231 & 30.92 &  64.09 \\
+50 & 2569 & 4.214 & 4.187 & 38.89 & 120.63 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent\begin{minipage}{\linewidth}
+表~\ref{tab:mps-time} 中，50 比特随机 Pauli 与 Haar 平均每轮分别耗时 $0.194$ 和 $0.603$ 秒。含准备和优化在内，五个规模合计耗时 $387.47$ 秒。各规模的 200 轮只反映固定实例上的采样波动。部分不同规模和方案共用随机种子，因此仅作描述性比较。汇总数据见 \path{data/exp_qwc_mps_scaling.json}。
+\end{minipage}
+
+\FloatBarrier
 \bibliographystyle{naturemag}
 \bibliography{references}
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""论文插图生成入口：读取 data/exp_unified_results.json 并输出矢量 PDF/PNG 到 figs/。"""
+"""读取 data/ 中的态矢与 MPS 实验结果，输出矢量 PDF 和 PNG 预览至 figs/。"""
 
 from __future__ import annotations
 
