@@ -1,413 +1,416 @@
 [
-  {
-    "name": "random_500",
-    "label": "全空间随机 (L=500)",
-    "num_qubits": 10,
-    "num_terms": 500,
-    "mean_pauli_weight": 7.558,
-    "exact_total": -0.40867177609429284,
-    "nontrivial_terms_gt_1e3": 293,
-    "max_abs_term_ev": 0.1918205200488773,
-    "total_budget_target": 200000,
-    "num_trials": 200,
-    "qwc": {
-      "num_groups": 334,
-      "mean_group_size": 1.4970059880239521,
-      "max_group_size": 3,
-      "singleton_groups": 175,
-      "mean_cnot_per_group": 0.0,
-      "max_cnot_per_group": 0,
-      "total_cnot": 0,
-      "mean_1q_per_group": 6.380239520958084,
-      "max_1q_per_group": 10,
-      "shots_per_group": 598,
-      "actual_total_shots": 199732,
-      "noiseless_abs_err_off": 1.1102230246251565e-15,
-      "noiseless_abs_err_on": 1.609823385706477e-15,
-      "fill_idle_basis": true,
-      "idle_qubits_total": 342,
-      "compat_hits_before_idle_fill": 581,
-      "compat_hits_after_idle_fill": 675,
-      "mean_reuse_factor": 1.35,
-      "median_reuse_factor": 1.0,
-      "max_reuse_factor": 20.0,
-      "reused_term_fraction": 0.172,
-      "reuse_by_weight": {
-        "3": {
-          "count": 1,
-          "mean_reuse": 20.0,
-          "max_reuse": 20.0
+    {
+        "label": "全空间随机 (L=500)",
+        "qwc": {
+            "total_rmse_gain": 1.0699130303821516,
+            "compat_hits_after_idle_fill": 732,
+            "compat_hits_before_idle_fill": 852,
+            "max_group_size": 4,
+            "noiseless_abs_err_off": 2.220446049250313e-16,
+            "actual_total_shots": 199936,
+            "reused_term_fraction": 0.218,
+            "idle_qubits_total": 436,
+            "fill_idle_basis": true,
+            "mean_1q_per_group": 6.389204545454546,
+            "noiseless_abs_err_on": 4.440892098500626e-16,
+            "max_reuse_factor": 14,
+            "reuse_by_weight": {
+                "8": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.048951048951049,
+                    "count": 143
+                },
+                "4": {
+                    "max_reuse": 9,
+                    "mean_reuse": 6.6,
+                    "count": 10
+                },
+                "5": {
+                    "max_reuse": 6,
+                    "mean_reuse": 3.5,
+                    "count": 24
+                },
+                "10": {
+                    "max_reuse": 1,
+                    "mean_reuse": 1,
+                    "count": 26
+                },
+                "6": {
+                    "max_reuse": 5,
+                    "mean_reuse": 1.9710144927536233,
+                    "count": 69
+                },
+                "7": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.218045112781955,
+                    "count": 133
+                },
+                "9": {
+                    "max_reuse": 1,
+                    "mean_reuse": 1,
+                    "count": 94
+                },
+                "3": {
+                    "max_reuse": 14,
+                    "mean_reuse": 14,
+                    "count": 1
+                }
+            },
+            "mean_cnot_per_group": 0,
+            "max_1q_per_group": 10,
+            "shots_per_group": 568,
+            "term_rmse_gain": 1.0915570062031617,
+            "mean_reuse_factor": 1.464,
+            "total_rmse_on": 0.9022445912473938,
+            "total_cnot": 0,
+            "mean_term_rmse_on": 0.03848290225926411,
+            "mean_term_rmse_off": 0.04200628158013122,
+            "mean_group_size": 1.4204545454545454,
+            "singleton_groups": 232,
+            "median_reuse_factor": 1,
+            "total_rmse_off": 0.9653232447674047,
+            "num_groups": 352,
+            "max_cnot_per_group": 0
         },
-        "4": {
-          "count": 7,
-          "mean_reuse": 6.714285714285714,
-          "max_reuse": 14.0
+        "total_budget_target": 200000,
+        "state": "polarized",
+        "name": "random_500",
+        "exact_total": -1.3935687888729904,
+        "basis_compression_ratio": 4.756756756756757,
+        "gc": {
+            "total_rmse_gain": 1.0244831163526267,
+            "compat_hits_after_idle_fill": 591,
+            "compat_hits_before_idle_fill": 519,
+            "max_group_size": 11,
+            "noiseless_abs_err_off": 3.774758283725532e-15,
+            "actual_total_shots": 199948,
+            "reused_term_fraction": 0.17,
+            "idle_qubits_total": 243,
+            "fill_idle_basis": true,
+            "mean_1q_per_group": 35.78378378378378,
+            "noiseless_abs_err_on": 3.552713678800501e-15,
+            "max_reuse_factor": 3,
+            "reuse_by_weight": {
+                "8": {
+                    "max_reuse": 2,
+                    "mean_reuse": 1.1398601398601398,
+                    "count": 143
+                },
+                "4": {
+                    "max_reuse": 2,
+                    "mean_reuse": 1.6,
+                    "count": 10
+                },
+                "5": {
+                    "max_reuse": 2,
+                    "mean_reuse": 1.125,
+                    "count": 24
+                },
+                "10": {
+                    "max_reuse": 2,
+                    "mean_reuse": 1.1153846153846154,
+                    "count": 26
+                },
+                "6": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.3043478260869565,
+                    "count": 69
+                },
+                "7": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.1654135338345866,
+                    "count": 133
+                },
+                "9": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.1702127659574468,
+                    "count": 94
+                },
+                "3": {
+                    "max_reuse": 1,
+                    "mean_reuse": 1,
+                    "count": 1
+                }
+            },
+            "mean_cnot_per_group": 25.83783783783784,
+            "max_1q_per_group": 49,
+            "shots_per_group": 2702,
+            "term_rmse_gain": 1.054584946386142,
+            "mean_reuse_factor": 1.182,
+            "total_rmse_on": 0.42024662772020444,
+            "total_cnot": 1912,
+            "mean_term_rmse_on": 0.01829437761963456,
+            "mean_term_rmse_off": 0.01929297524117015,
+            "mean_group_size": 6.756756756756757,
+            "singleton_groups": 3,
+            "median_reuse_factor": 1,
+            "total_rmse_off": 0.43053557480347715,
+            "num_groups": 74,
+            "max_cnot_per_group": 34
         },
-        "5": {
-          "count": 28,
-          "mean_reuse": 2.9642857142857144,
-          "max_reuse": 6.0
-        },
-        "6": {
-          "count": 73,
-          "mean_reuse": 1.6164383561643836,
-          "max_reuse": 4.0
-        },
-        "7": {
-          "count": 124,
-          "mean_reuse": 1.1209677419354838,
-          "max_reuse": 3.0
-        },
-        "8": {
-          "count": 139,
-          "mean_reuse": 1.0071942446043165,
-          "max_reuse": 2.0
-        },
-        "9": {
-          "count": 90,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
-        },
-        "10": {
-          "count": 38,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
-        }
-      },
-      "mean_term_rmse_off": 0.040770684678385294,
-      "mean_term_rmse_on": 0.03816012722346517,
-      "term_rmse_gain": 1.0684106066951176,
-      "total_rmse_off": 0.8645112608564198,
-      "total_rmse_on": 0.8368810328950409,
-      "total_rmse_gain": 1.0330157177368413
+        "mean_pauli_weight": 7.516,
+        "num_terms": 500,
+        "num_trials": 200,
+        "basis_reduction_pct": 78.97727272727273,
+        "rmse_ratio_qwc_over_gc_off": 2.2421451356442206,
+        "num_qubits": 10,
+        "nontrivial_terms_gt_1e3": 431,
+        "max_abs_term_ev": 0.23719039091422373
     },
-    "gc": {
-      "num_groups": 70,
-      "mean_group_size": 7.142857142857143,
-      "max_group_size": 10,
-      "singleton_groups": 1,
-      "mean_cnot_per_group": 29.071428571428573,
-      "max_cnot_per_group": 38,
-      "total_cnot": 2035,
-      "mean_1q_per_group": 37.714285714285715,
-      "max_1q_per_group": 52,
-      "shots_per_group": 2857,
-      "actual_total_shots": 199990,
-      "noiseless_abs_err_off": 1.4432899320127035e-15,
-      "noiseless_abs_err_on": 1.3322676295501878e-15,
-      "fill_idle_basis": true,
-      "idle_qubits_total": 200,
-      "compat_hits_before_idle_fill": 523,
-      "compat_hits_after_idle_fill": 573,
-      "mean_reuse_factor": 1.146,
-      "median_reuse_factor": 1.0,
-      "max_reuse_factor": 3.0,
-      "reused_term_fraction": 0.144,
-      "reuse_by_weight": {
-        "3": {
-          "count": 1,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
+    {
+        "label": "全空间随机 (L=1000)",
+        "qwc": {
+            "total_rmse_gain": 1.0459347911408488,
+            "compat_hits_after_idle_fill": 1710,
+            "compat_hits_before_idle_fill": 2108,
+            "max_group_size": 6,
+            "noiseless_abs_err_off": 4.440892098500626e-16,
+            "actual_total_shots": 199640,
+            "reused_term_fraction": 0.282,
+            "idle_qubits_total": 612,
+            "fill_idle_basis": true,
+            "mean_1q_per_group": 6.523291925465839,
+            "noiseless_abs_err_on": 4.440892098500626e-16,
+            "max_reuse_factor": 37,
+            "reuse_by_weight": {
+                "8": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.0845588235294117,
+                    "count": 272
+                },
+                "4": {
+                    "max_reuse": 13,
+                    "mean_reuse": 9.733333333333333,
+                    "count": 15
+                },
+                "5": {
+                    "max_reuse": 10,
+                    "mean_reuse": 4.586206896551724,
+                    "count": 58
+                },
+                "10": {
+                    "max_reuse": 1,
+                    "mean_reuse": 1,
+                    "count": 58
+                },
+                "6": {
+                    "max_reuse": 5,
+                    "mean_reuse": 2.30718954248366,
+                    "count": 153
+                },
+                "7": {
+                    "max_reuse": 6,
+                    "mean_reuse": 1.2874493927125505,
+                    "count": 247
+                },
+                "9": {
+                    "max_reuse": 1,
+                    "mean_reuse": 1,
+                    "count": 194
+                },
+                "3": {
+                    "max_reuse": 37,
+                    "mean_reuse": 26.666666666666668,
+                    "count": 3
+                }
+            },
+            "mean_cnot_per_group": 0,
+            "max_1q_per_group": 10,
+            "shots_per_group": 310,
+            "term_rmse_gain": 1.1260864996411473,
+            "mean_reuse_factor": 1.71,
+            "total_rmse_on": 1.6316534718482048,
+            "total_cnot": 0,
+            "mean_term_rmse_on": 0.05032094029575756,
+            "mean_term_rmse_off": 0.05666573151630079,
+            "mean_group_size": 1.5527950310559007,
+            "singleton_groups": 372,
+            "median_reuse_factor": 1,
+            "total_rmse_off": 1.7066031332917928,
+            "num_groups": 644,
+            "max_cnot_per_group": 0
         },
-        "4": {
-          "count": 7,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
+        "total_budget_target": 200000,
+        "state": "polarized",
+        "name": "random_1000",
+        "exact_total": -2.311565252966856,
+        "basis_compression_ratio": 5.111111111111111,
+        "gc": {
+            "total_rmse_gain": 1.0335811636055647,
+            "compat_hits_after_idle_fill": 1175,
+            "compat_hits_before_idle_fill": 1065,
+            "max_group_size": 11,
+            "noiseless_abs_err_off": 5.773159728050814e-15,
+            "actual_total_shots": 199962,
+            "reused_term_fraction": 0.161,
+            "idle_qubits_total": 269,
+            "fill_idle_basis": true,
+            "mean_1q_per_group": 36.23809523809524,
+            "noiseless_abs_err_on": 3.552713678800501e-15,
+            "max_reuse_factor": 4,
+            "reuse_by_weight": {
+                "8": {
+                    "max_reuse": 4,
+                    "mean_reuse": 1.1691176470588236,
+                    "count": 272
+                },
+                "4": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.4,
+                    "count": 15
+                },
+                "5": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.2758620689655173,
+                    "count": 58
+                },
+                "10": {
+                    "max_reuse": 2,
+                    "mean_reuse": 1.0344827586206897,
+                    "count": 58
+                },
+                "6": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.1764705882352942,
+                    "count": 153
+                },
+                "7": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.194331983805668,
+                    "count": 247
+                },
+                "9": {
+                    "max_reuse": 4,
+                    "mean_reuse": 1.1391752577319587,
+                    "count": 194
+                },
+                "3": {
+                    "max_reuse": 3,
+                    "mean_reuse": 2,
+                    "count": 3
+                }
+            },
+            "mean_cnot_per_group": 26.69047619047619,
+            "max_1q_per_group": 53,
+            "shots_per_group": 1587,
+            "term_rmse_gain": 1.0522683917241937,
+            "mean_reuse_factor": 1.175,
+            "total_rmse_on": 0.7348521542852914,
+            "total_cnot": 3363,
+            "mean_term_rmse_on": 0.023851063041255807,
+            "mean_term_rmse_off": 0.025097719747334605,
+            "mean_group_size": 7.936507936507937,
+            "singleton_groups": 1,
+            "median_reuse_factor": 1,
+            "total_rmse_off": 0.7595293447042474,
+            "num_groups": 126,
+            "max_cnot_per_group": 37
         },
-        "5": {
-          "count": 28,
-          "mean_reuse": 1.2142857142857142,
-          "max_reuse": 2.0
-        },
-        "6": {
-          "count": 73,
-          "mean_reuse": 1.1506849315068493,
-          "max_reuse": 2.0
-        },
-        "7": {
-          "count": 124,
-          "mean_reuse": 1.153225806451613,
-          "max_reuse": 2.0
-        },
-        "8": {
-          "count": 139,
-          "mean_reuse": 1.1798561151079137,
-          "max_reuse": 3.0
-        },
-        "9": {
-          "count": 90,
-          "mean_reuse": 1.1,
-          "max_reuse": 2.0
-        },
-        "10": {
-          "count": 38,
-          "mean_reuse": 1.0789473684210527,
-          "max_reuse": 2.0
-        }
-      },
-      "mean_term_rmse_off": 0.01870171998052637,
-      "mean_term_rmse_on": 0.01792753080723728,
-      "term_rmse_gain": 1.043184372773553,
-      "total_rmse_off": 0.39265182310838936,
-      "total_rmse_on": 0.38287299745931935,
-      "total_rmse_gain": 1.0255406511139742
+        "mean_pauli_weight": 7.508,
+        "num_terms": 1000,
+        "num_trials": 200,
+        "basis_reduction_pct": 80.43478260869566,
+        "rmse_ratio_qwc_over_gc_off": 2.2469219197269146,
+        "num_qubits": 10,
+        "nontrivial_terms_gt_1e3": 860,
+        "max_abs_term_ev": 0.23719039091422373
     },
-    "basis_compression_ratio": 4.771428571428571,
-    "basis_reduction_pct": 79.04191616766467,
-    "rmse_ratio_qwc_over_gc_off": 2.201724810577987
-  },
-  {
-    "name": "random_1000",
-    "label": "全空间随机 (L=1000)",
-    "num_qubits": 10,
-    "num_terms": 1000,
-    "mean_pauli_weight": 7.518,
-    "exact_total": -0.41897953656165204,
-    "nontrivial_terms_gt_1e3": 596,
-    "max_abs_term_ev": 0.3732775308907584,
-    "total_budget_target": 200000,
-    "num_trials": 200,
-    "qwc": {
-      "num_groups": 572,
-      "mean_group_size": 1.7482517482517483,
-      "max_group_size": 4,
-      "singleton_groups": 205,
-      "mean_cnot_per_group": 0.0,
-      "max_cnot_per_group": 0,
-      "total_cnot": 0,
-      "mean_1q_per_group": 6.559440559440559,
-      "max_1q_per_group": 10,
-      "shots_per_group": 349,
-      "actual_total_shots": 199628,
-      "noiseless_abs_err_off": 5.551115123125783e-16,
-      "noiseless_abs_err_on": 5.551115123125783e-16,
-      "fill_idle_basis": true,
-      "idle_qubits_total": 419,
-      "compat_hits_before_idle_fill": 1251,
-      "compat_hits_after_idle_fill": 1425,
-      "mean_reuse_factor": 1.425,
-      "median_reuse_factor": 1.0,
-      "max_reuse_factor": 21.0,
-      "reused_term_fraction": 0.206,
-      "reuse_by_weight": {
-        "3": {
-          "count": 1,
-          "mean_reuse": 21.0,
-          "max_reuse": 21.0
+    {
+        "label": "随机 1+2-body (L=100)",
+        "qwc": {
+            "total_rmse_gain": 1.1246722588149918,
+            "compat_hits_after_idle_fill": 170,
+            "compat_hits_before_idle_fill": 196,
+            "max_group_size": 16,
+            "noiseless_abs_err_off": 4.440892098500626e-15,
+            "actual_total_shots": 200000,
+            "reused_term_fraction": 0.48,
+            "idle_qubits_total": 8,
+            "fill_idle_basis": true,
+            "mean_1q_per_group": 7.3,
+            "noiseless_abs_err_on": 4.440892098500626e-16,
+            "max_reuse_factor": 5,
+            "reuse_by_weight": {
+                "1": {
+                    "max_reuse": 5,
+                    "mean_reuse": 4.166666666666667,
+                    "count": 6
+                },
+                "2": {
+                    "max_reuse": 4,
+                    "mean_reuse": 1.5425531914893618,
+                    "count": 94
+                }
+            },
+            "mean_cnot_per_group": 0,
+            "max_1q_per_group": 10,
+            "shots_per_group": 20000,
+            "term_rmse_gain": 1.1987675663819706,
+            "mean_reuse_factor": 1.7,
+            "total_rmse_on": 0.06084681899574839,
+            "total_cnot": 0,
+            "mean_term_rmse_on": 0.005646113398713252,
+            "mean_term_rmse_off": 0.006768377618492122,
+            "mean_group_size": 10,
+            "singleton_groups": 0,
+            "median_reuse_factor": 1,
+            "total_rmse_off": 0.06843272936165529,
+            "num_groups": 10,
+            "max_cnot_per_group": 0
         },
-        "4": {
-          "count": 11,
-          "mean_reuse": 8.363636363636363,
-          "max_reuse": 13.0
+        "total_budget_target": 200000,
+        "state": "polarized",
+        "name": "local_12body",
+        "exact_total": 1.2084725750433185,
+        "basis_compression_ratio": 0.9090909090909091,
+        "gc": {
+            "total_rmse_gain": 1.098262629113006,
+            "compat_hits_after_idle_fill": 170,
+            "compat_hits_before_idle_fill": 154,
+            "max_group_size": 16,
+            "noiseless_abs_err_off": 1.3322676295501878e-15,
+            "actual_total_shots": 199991,
+            "reused_term_fraction": 0.49,
+            "idle_qubits_total": 25,
+            "fill_idle_basis": true,
+            "mean_1q_per_group": 11.636363636363637,
+            "noiseless_abs_err_on": 2.220446049250313e-15,
+            "max_reuse_factor": 6,
+            "reuse_by_weight": {
+                "1": {
+                    "max_reuse": 6,
+                    "mean_reuse": 4.333333333333333,
+                    "count": 6
+                },
+                "2": {
+                    "max_reuse": 3,
+                    "mean_reuse": 1.5319148936170213,
+                    "count": 94
+                }
+            },
+            "mean_cnot_per_group": 5.545454545454546,
+            "max_1q_per_group": 16,
+            "shots_per_group": 18181,
+            "term_rmse_gain": 1.1932453140839672,
+            "mean_reuse_factor": 1.7,
+            "total_rmse_on": 0.06067143898634856,
+            "total_cnot": 61,
+            "mean_term_rmse_on": 0.005923575046650405,
+            "mean_term_rmse_off": 0.007068278167040314,
+            "mean_group_size": 9.090909090909092,
+            "singleton_groups": 0,
+            "median_reuse_factor": 1,
+            "total_rmse_off": 0.0666331740932165,
+            "num_groups": 11,
+            "max_cnot_per_group": 9
         },
-        "5": {
-          "count": 53,
-          "mean_reuse": 3.660377358490566,
-          "max_reuse": 8.0
-        },
-        "6": {
-          "count": 167,
-          "mean_reuse": 1.748502994011976,
-          "max_reuse": 4.0
-        },
-        "7": {
-          "count": 256,
-          "mean_reuse": 1.171875,
-          "max_reuse": 3.0
-        },
-        "8": {
-          "count": 258,
-          "mean_reuse": 1.054263565891473,
-          "max_reuse": 3.0
-        },
-        "9": {
-          "count": 192,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
-        },
-        "10": {
-          "count": 62,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
-        }
-      },
-      "mean_term_rmse_off": 0.05355364322502815,
-      "mean_term_rmse_on": 0.04931678544889022,
-      "term_rmse_gain": 1.0859110693767504,
-      "total_rmse_off": 1.7783199874463922,
-      "total_rmse_on": 1.6995447397608279,
-      "total_rmse_gain": 1.0463507937405931
-    },
-    "gc": {
-      "num_groups": 120,
-      "mean_group_size": 8.333333333333334,
-      "max_group_size": 12,
-      "singleton_groups": 1,
-      "mean_cnot_per_group": 30.158333333333335,
-      "max_cnot_per_group": 40,
-      "total_cnot": 3619,
-      "mean_1q_per_group": 39.525,
-      "max_1q_per_group": 54,
-      "shots_per_group": 1666,
-      "actual_total_shots": 199920,
-      "noiseless_abs_err_off": 3.4416913763379853e-15,
-      "noiseless_abs_err_on": 3.3861802251067274e-15,
-      "fill_idle_basis": true,
-      "idle_qubits_total": 219,
-      "compat_hits_before_idle_fill": 1067,
-      "compat_hits_after_idle_fill": 1153,
-      "mean_reuse_factor": 1.153,
-      "median_reuse_factor": 1.0,
-      "max_reuse_factor": 3.0,
-      "reused_term_fraction": 0.147,
-      "reuse_by_weight": {
-        "3": {
-          "count": 1,
-          "mean_reuse": 1.0,
-          "max_reuse": 1.0
-        },
-        "4": {
-          "count": 11,
-          "mean_reuse": 1.1818181818181819,
-          "max_reuse": 2.0
-        },
-        "5": {
-          "count": 53,
-          "mean_reuse": 1.150943396226415,
-          "max_reuse": 3.0
-        },
-        "6": {
-          "count": 167,
-          "mean_reuse": 1.18562874251497,
-          "max_reuse": 3.0
-        },
-        "7": {
-          "count": 256,
-          "mean_reuse": 1.1171875,
-          "max_reuse": 3.0
-        },
-        "8": {
-          "count": 258,
-          "mean_reuse": 1.1395348837209303,
-          "max_reuse": 3.0
-        },
-        "9": {
-          "count": 192,
-          "mean_reuse": 1.171875,
-          "max_reuse": 3.0
-        },
-        "10": {
-          "count": 62,
-          "mean_reuse": 1.2096774193548387,
-          "max_reuse": 2.0
-        }
-      },
-      "mean_term_rmse_off": 0.024424818183597336,
-      "mean_term_rmse_on": 0.023373817516052147,
-      "term_rmse_gain": 1.0449648700655512,
-      "total_rmse_off": 0.7653283136792467,
-      "total_rmse_on": 0.7347530371167138,
-      "total_rmse_gain": 1.04161299786186
-    },
-    "basis_compression_ratio": 4.766666666666667,
-    "basis_reduction_pct": 79.02097902097903,
-    "rmse_ratio_qwc_over_gc_off": 2.323604073782766
-  },
-  {
-    "name": "local_12body",
-    "label": "随机 1+2-body (L=100)",
-    "num_qubits": 10,
-    "num_terms": 100,
-    "mean_pauli_weight": 1.94,
-    "exact_total": 1.1656285081589235,
-    "nontrivial_terms_gt_1e3": 99,
-    "max_abs_term_ev": 0.7397019828888624,
-    "total_budget_target": 200000,
-    "num_trials": 200,
-    "qwc": {
-      "num_groups": 10,
-      "mean_group_size": 10.0,
-      "max_group_size": 16,
-      "singleton_groups": 1,
-      "mean_cnot_per_group": 0.0,
-      "max_cnot_per_group": 0,
-      "total_cnot": 0,
-      "mean_1q_per_group": 6.8,
-      "max_1q_per_group": 10,
-      "shots_per_group": 20000,
-      "actual_total_shots": 200000,
-      "noiseless_abs_err_off": 5.551115123125783e-15,
-      "noiseless_abs_err_on": 6.439293542825908e-15,
-      "fill_idle_basis": true,
-      "idle_qubits_total": 13,
-      "compat_hits_before_idle_fill": 148,
-      "compat_hits_after_idle_fill": 172,
-      "mean_reuse_factor": 1.72,
-      "median_reuse_factor": 2.0,
-      "max_reuse_factor": 5.0,
-      "reused_term_fraction": 0.56,
-      "reuse_by_weight": {
-        "1": {
-          "count": 6,
-          "mean_reuse": 3.5,
-          "max_reuse": 5.0
-        },
-        "2": {
-          "count": 94,
-          "mean_reuse": 1.6063829787234043,
-          "max_reuse": 4.0
-        }
-      },
-      "mean_term_rmse_off": 0.006908326652363489,
-      "mean_term_rmse_on": 0.005674373637682603,
-      "term_rmse_gain": 1.2174606561835128,
-      "total_rmse_off": 0.0699052292236478,
-      "total_rmse_on": 0.05666005999179179,
-      "total_rmse_gain": 1.2337655349072132
-    },
-    "gc": {
-      "num_groups": 10,
-      "mean_group_size": 10.0,
-      "max_group_size": 17,
-      "singleton_groups": 0,
-      "mean_cnot_per_group": 7.4,
-      "max_cnot_per_group": 9,
-      "total_cnot": 74,
-      "mean_1q_per_group": 10.7,
-      "max_1q_per_group": 14,
-      "shots_per_group": 20000,
-      "actual_total_shots": 200000,
-      "noiseless_abs_err_off": 1.9984014443252818e-15,
-      "noiseless_abs_err_on": 1.1102230246251565e-15,
-      "fill_idle_basis": true,
-      "idle_qubits_total": 19,
-      "compat_hits_before_idle_fill": 142,
-      "compat_hits_after_idle_fill": 154,
-      "mean_reuse_factor": 1.54,
-      "median_reuse_factor": 1.0,
-      "max_reuse_factor": 4.0,
-      "reused_term_fraction": 0.41,
-      "reuse_by_weight": {
-        "1": {
-          "count": 6,
-          "mean_reuse": 3.0,
-          "max_reuse": 4.0
-        },
-        "2": {
-          "count": 94,
-          "mean_reuse": 1.446808510638298,
-          "max_reuse": 3.0
-        }
-      },
-      "mean_term_rmse_off": 0.006904122971361782,
-      "mean_term_rmse_on": 0.005954101677721067,
-      "term_rmse_gain": 1.1595574521670473,
-      "total_rmse_off": 0.0755119497491083,
-      "total_rmse_on": 0.06734362346163933,
-      "total_rmse_gain": 1.1212932400663274
-    },
-    "basis_compression_ratio": 1.0,
-    "basis_reduction_pct": 0.0,
-    "rmse_ratio_qwc_over_gc_off": 0.9257505528053629
-  }
+        "mean_pauli_weight": 1.94,
+        "num_terms": 100,
+        "num_trials": 200,
+        "basis_reduction_pct": -10.000000000000009,
+        "rmse_ratio_qwc_over_gc_off": 1.0270068969837953,
+        "num_qubits": 10,
+        "nontrivial_terms_gt_1e3": 100,
+        "max_abs_term_ev": 0.6322999573022192
+    }
 ]

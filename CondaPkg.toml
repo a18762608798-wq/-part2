@@ -1,16 +1,4 @@
 [deps]
-cupy = ""
 matplotlib = ""
 numpy = ""
 python = ">=3.10"
-qiskit = ""
-
-    [deps.qiskit-aer]
-    channel = "conda-forge"
-
-[pip.deps]
-quarkstudio = ""
-
-    [pip.deps.qmeas]
-    editable = true
-    version = "@ file:///srv/projects/users/dell/package/qmeas"

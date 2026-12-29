@@ -1,252 +1,141 @@
 {
-  "gpu_name": "NVIDIA RTX PRO 4000 Blackwell",
-  "vram_gib": 23.42,
-  "cupy_version": "14.3.0",
-  "rotate_kernel": [
-    {
-      "n": 10,
-      "batch_size": 20000,
-      "t_cpu64_ms": 2001.45,
-      "t_gpu64_ms": 30.9,
-      "t_gpu32_ms": 15.82,
-      "speedup_gpu64_vs_cpu": 64.78,
-      "speedup_gpu32_vs_cpu": 126.53,
-      "speedup_fp32_vs_fp64": 1.95,
-      "max_diff_cpu_gpu64": 5.551115123125783e-17,
-      "max_prob_err_fp32": 7.205933730269898e-08,
-      "mean_tvd_fp32": 1.0827382707052119e-07,
-      "max_tvd_fp32": 1.8771283791743258e-07
-    },
-    {
-      "n": 12,
-      "batch_size": 8000,
-      "t_cpu64_ms": 3046.5,
-      "t_gpu64_ms": 47.87,
-      "t_gpu32_ms": 24.66,
-      "speedup_gpu64_vs_cpu": 63.64,
-      "speedup_gpu32_vs_cpu": 123.56,
-      "speedup_fp32_vs_fp64": 1.94,
-      "max_diff_cpu_gpu64": 2.7755575615628914e-17,
-      "max_prob_err_fp32": 4.0578954731140815e-08,
-      "mean_tvd_fp32": 1.1753639125962386e-07,
-      "max_tvd_fp32": 1.8307983340254727e-07
-    },
-    {
-      "n": 14,
-      "batch_size": 2000,
-      "t_cpu64_ms": 2990.44,
-      "t_gpu64_ms": 52.02,
-      "t_gpu32_ms": 25.92,
-      "speedup_gpu64_vs_cpu": 57.48,
-      "speedup_gpu32_vs_cpu": 115.35,
-      "speedup_fp32_vs_fp64": 2.01,
-      "max_diff_cpu_gpu64": 1.3877787807814457e-17,
-      "max_prob_err_fp32": 3.224239879251467e-08,
-      "mean_tvd_fp32": 1.255863184478452e-07,
-      "max_tvd_fp32": 1.8420099655805665e-07
-    },
-    {
-      "n": 16,
-      "batch_size": 512,
-      "t_cpu64_ms": 3374.58,
-      "t_gpu64_ms": 56.93,
-      "t_gpu32_ms": 28.17,
-      "speedup_gpu64_vs_cpu": 59.27,
-      "speedup_gpu32_vs_cpu": 119.77,
-      "speedup_fp32_vs_fp64": 2.02,
-      "max_diff_cpu_gpu64": 3.469446951953614e-18,
-      "max_prob_err_fp32": 8.22535936931268e-09,
-      "mean_tvd_fp32": 1.337066058318509e-07,
-      "max_tvd_fp32": 2.0379104640062666e-07
-    }
-  ],
-  "speed_single_trial": {
-    "pauli": {
-      "cpu_1core_fp64_sec": 15.685,
-      "gpu_fp64_sec": 0.233,
-      "gpu_mixed_fp32_fp64_sec": 0.1369,
-      "gpu_fp32_sec": 0.1146
-    },
-    "haar": {
-      "cpu_1core_fp64_sec": 18.344,
-      "gpu_fp64_sec": 0.4059,
-      "gpu_mixed_fp32_fp64_sec": 0.3104,
-      "gpu_fp32_sec": 0.1744
-    }
-  },
-  "error_decomposition": {
-    "pauli": {
-      "bitstring_flips": 29,
-      "total_draws": 200000,
-      "flip_rate": 0.000145,
-      "w10_count": 101,
-      "w10_post_max_abs_err": 4.932403574464672e-08,
-      "by_scenario": {
-        "random_500": {
-          "post_max_abs_err": 4.932403574464672e-08,
-          "post_mean_abs_err": 3.473416713091482e-09,
-          "post_total_abs_err": 1.98186196342931e-08
+    "multi_trial_rmse": {
+        "haar": {
+            "gpu_fp32": {
+                "scenarios": {
+                    "random_1000": {
+                        "mean_term_rmse": 0.177105,
+                        "total_rmse": 4.9758
+                    },
+                    "random_500": {
+                        "mean_term_rmse": 0.176089,
+                        "total_rmse": 4.2816
+                    },
+                    "local_12body": {
+                        "mean_term_rmse": 0.006488,
+                        "total_rmse": 0.0888
+                    }
+                },
+                "total_sec_30trials": 2.135,
+                "sec_per_trial": 0.0712
+            },
+            "gpu_fp64": {
+                "scenarios": {
+                    "random_1000": {
+                        "mean_term_rmse": 0.177277,
+                        "total_rmse": 6.7606
+                    },
+                    "random_500": {
+                        "mean_term_rmse": 0.177168,
+                        "total_rmse": 4.7591
+                    },
+                    "local_12body": {
+                        "mean_term_rmse": 0.006484,
+                        "total_rmse": 0.0654
+                    }
+                },
+                "total_sec_30trials": 3.474,
+                "sec_per_trial": 0.1158
+            }
         },
-        "random_1000": {
-          "post_max_abs_err": 2.466201787232336e-08,
-          "post_mean_abs_err": 2.973774818312673e-09,
-          "post_total_abs_err": 3.7317423373650627e-08
-        },
-        "local_12body": {
-          "post_max_abs_err": 2.7065277130589038e-08,
-          "post_mean_abs_err": 3.3048583205063384e-09,
-          "post_total_abs_err": 5.719101103807134e-08
+        "pauli": {
+            "gpu_fp32": {
+                "scenarios": {
+                    "random_1000": {
+                        "mean_term_rmse": 0.178733,
+                        "total_rmse": 6.3324
+                    },
+                    "random_500": {
+                        "mean_term_rmse": 0.172033,
+                        "total_rmse": 4.7614
+                    },
+                    "local_12body": {
+                        "mean_term_rmse": 0.006544,
+                        "total_rmse": 0.0691
+                    }
+                },
+                "total_sec_30trials": 1.008,
+                "sec_per_trial": 0.0336
+            },
+            "gpu_fp64": {
+                "scenarios": {
+                    "random_1000": {
+                        "mean_term_rmse": 0.176865,
+                        "total_rmse": 7.4982
+                    },
+                    "random_500": {
+                        "mean_term_rmse": 0.173466,
+                        "total_rmse": 3.6681
+                    },
+                    "local_12body": {
+                        "mean_term_rmse": 0.006408,
+                        "total_rmse": 0.0633
+                    }
+                },
+                "total_sec_30trials": 1.969,
+                "sec_per_trial": 0.0656
+            }
         }
-      }
     },
-    "haar": {
-      "bitstring_flips": 32,
-      "total_draws": 200000,
-      "flip_rate": 0.00016,
-      "w10_count": 101,
-      "w10_post_max_abs_err": 3.4132970629929815e-06,
-      "by_scenario": {
-        "random_500": {
-          "post_max_abs_err": 3.4132970629929815e-06,
-          "post_mean_abs_err": 3.984384916278887e-07,
-          "post_total_abs_err": 7.138268681927684e-06
+    "cuda_jl_version": "6.6.0",
+    "vram_gib": 23.42,
+    "gpu_name": "NVIDIA RTX PRO 4000 Blackwell",
+    "mps_sample_kernel": [
+        {
+            "speedup_gpu64_vs_cpu": 7.93,
+            "chi": 4,
+            "batch_size": 20000,
+            "t_gpu64_ms": 1.46,
+            "t_cpu64_ms": 11.61,
+            "t_gpu32_ms": 27.21,
+            "speedup_gpu32_vs_cpu": 0.43,
+            "speedup_fp32_vs_fp64": 0.05,
+            "n": 10
         },
-        "random_1000": {
-          "post_max_abs_err": 2.99724091440412e-06,
-          "post_mean_abs_err": 3.6744089892446604e-07,
-          "post_total_abs_err": 1.000452542321284e-05
+        {
+            "speedup_gpu64_vs_cpu": 8.65,
+            "chi": 4,
+            "batch_size": 20000,
+            "t_gpu64_ms": 2.56,
+            "t_cpu64_ms": 22.17,
+            "t_gpu32_ms": 1.11,
+            "speedup_gpu32_vs_cpu": 19.93,
+            "speedup_fp32_vs_fp64": 2.3,
+            "n": 20
         },
-        "local_12body": {
-          "post_max_abs_err": 9.92946142308604e-07,
-          "post_mean_abs_err": 9.285821406490721e-08,
-          "post_total_abs_err": 1.0503935321537483e-06
+        {
+            "speedup_gpu64_vs_cpu": 10.72,
+            "chi": 4,
+            "batch_size": 20000,
+            "t_gpu64_ms": 3.58,
+            "t_cpu64_ms": 38.42,
+            "t_gpu32_ms": 1.43,
+            "speedup_gpu32_vs_cpu": 26.89,
+            "speedup_fp32_vs_fp64": 2.51,
+            "n": 30
+        },
+        {
+            "speedup_gpu64_vs_cpu": 4.39,
+            "chi": 4,
+            "batch_size": 20000,
+            "t_gpu64_ms": 9.97,
+            "t_cpu64_ms": 43.8,
+            "t_gpu32_ms": 1.17,
+            "speedup_gpu32_vs_cpu": 37.57,
+            "speedup_fp32_vs_fp64": 8.55,
+            "n": 40
+        },
+        {
+            "speedup_gpu64_vs_cpu": 9.4,
+            "chi": 4,
+            "batch_size": 20000,
+            "t_gpu64_ms": 5.8,
+            "t_cpu64_ms": 54.46,
+            "t_gpu32_ms": 2.13,
+            "speedup_gpu32_vs_cpu": 25.54,
+            "speedup_fp32_vs_fp64": 2.72,
+            "n": 50
         }
-      }
-    }
-  },
-  "multi_trial_rmse": {
-    "pauli": {
-      "gpu_fp64": {
-        "total_sec_30trials": 6.715,
-        "sec_per_trial": 0.2238,
-        "scenarios": {
-          "random_500": {
-            "mean_term_rmse": 0.185773,
-            "total_rmse": 5.3345
-          },
-          "random_1000": {
-            "mean_term_rmse": 0.176651,
-            "total_rmse": 8.2203
-          },
-          "local_12body": {
-            "mean_term_rmse": 0.006512,
-            "total_rmse": 0.0768
-          }
-        }
-      },
-      "gpu_mixed_fp32_fp64": {
-        "total_sec_30trials": 4.062,
-        "sec_per_trial": 0.1354,
-        "scenarios": {
-          "random_500": {
-            "mean_term_rmse": 0.185774,
-            "total_rmse": 5.3332
-          },
-          "random_1000": {
-            "mean_term_rmse": 0.176621,
-            "total_rmse": 8.2503
-          },
-          "local_12body": {
-            "mean_term_rmse": 0.006513,
-            "total_rmse": 0.0769
-          }
-        }
-      },
-      "gpu_fp32": {
-        "total_sec_30trials": 3.459,
-        "sec_per_trial": 0.1153,
-        "scenarios": {
-          "random_500": {
-            "mean_term_rmse": 0.185774,
-            "total_rmse": 5.3332
-          },
-          "random_1000": {
-            "mean_term_rmse": 0.176621,
-            "total_rmse": 8.2503
-          },
-          "local_12body": {
-            "mean_term_rmse": 0.006513,
-            "total_rmse": 0.0769
-          }
-        }
-      }
-    },
-    "haar": {
-      "gpu_fp64": {
-        "total_sec_30trials": 12.021,
-        "sec_per_trial": 0.4007,
-        "scenarios": {
-          "random_500": {
-            "mean_term_rmse": 0.186121,
-            "total_rmse": 5.261
-          },
-          "random_1000": {
-            "mean_term_rmse": 0.178406,
-            "total_rmse": 7.2782
-          },
-          "local_12body": {
-            "mean_term_rmse": 0.006392,
-            "total_rmse": 0.0867
-          }
-        }
-      },
-      "gpu_mixed_fp32_fp64": {
-        "total_sec_30trials": 9.352,
-        "sec_per_trial": 0.3117,
-        "scenarios": {
-          "random_500": {
-            "mean_term_rmse": 0.186137,
-            "total_rmse": 5.2757
-          },
-          "random_1000": {
-            "mean_term_rmse": 0.17842,
-            "total_rmse": 7.2908
-          },
-          "local_12body": {
-            "mean_term_rmse": 0.006393,
-            "total_rmse": 0.0866
-          }
-        }
-      },
-      "gpu_fp32": {
-        "total_sec_30trials": 5.225,
-        "sec_per_trial": 0.1742,
-        "scenarios": {
-          "random_500": {
-            "mean_term_rmse": 0.186137,
-            "total_rmse": 5.2757
-          },
-          "random_1000": {
-            "mean_term_rmse": 0.17842,
-            "total_rmse": 7.2908
-          },
-          "local_12body": {
-            "mean_term_rmse": 0.006393,
-            "total_rmse": 0.0866
-          }
-        }
-      }
-    }
-  },
-  "stress_14q_w14": {
-    "fp64": [
-      2.359113445915249,
-      -15.780026273557809,
-      6.613309012870969,
-      5.494236939626695
     ],
-    "mixed_max_diff_vs_fp64": 0.12102352071917055,
-    "fp32_max_diff_vs_fp64": 0.12101959291842279,
-    "fp64_abs_scale": 15.780026273557809
-  }
+    "state": "polarized"
 }

@@ -9,7 +9,7 @@ import subprocess
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
 # 统一出版级排版配置
@@ -43,8 +43,8 @@ FIG_DIR = REPO_ROOT / "figs"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 # 统一配色方案
-C_QWC = "#2B5B84"     # 深海蓝：QWC（跨组复用，0 CNOT）
-C_GC = "#1B7F5C"      # 松石绿：GC（跨组复用）
+C_QWC = "#2B5B84"     # 深海蓝：QWC（0 CNOT）
+C_GC = "#1B7F5C"      # 松石绿：GC
 C_DERAND = "#D97706"  # 琥珀橙：去随机化 Pauli（0 CNOT）
 C_PAULI = "#7C5295"   # 紫罗兰：随机正交 Pauli（0 CNOT）
 C_HAAR = "#C44E52"    # 砖红：随机单比特 Haar（0 CNOT）
@@ -78,14 +78,7 @@ def plot_fig1_brickwall_circuit() -> None:
 
     y_pos = np.arange(n_qubits)[::-1] * 0.62
     x_start = 0.0
-    x_ry1 = 1.15
-    x_cx_even = 2.65
-    x_cx_odd = 3.85
-    x_rz = 5.25
-    x_ry2 = 6.75
-    x_basis = 8.45
-    x_meas = 9.85
-    x_end = 10.45
+    x_basis, x_meas, x_end = 11.6, 12.95, 13.4
 
     for k in range(n_qubits):
         y = y_pos[k]
@@ -122,25 +115,17 @@ def plot_fig1_brickwall_circuit() -> None:
         ax.add_patch(box)
         ax.text(cx, cy, label, ha="center", va="center", fontsize=fs, zorder=4)
 
-    def draw_cnot(cx: float, ctrl_k: int, tgt_k: int) -> None:
-        yc, yt = y_pos[ctrl_k], y_pos[tgt_k]
-        ax.plot([cx, cx], [yc, yt], color="#1D3557", lw=1.25, zorder=2)
-        ax.add_patch(Circle((cx, yc), 0.065, color="#1D3557", zorder=4))
-        ax.add_patch(
-            Circle((cx, yt), 0.135, facecolor="white", edgecolor="#1D3557", lw=1.2, zorder=3)
-        )
-        ax.plot([cx - 0.095, cx + 0.095], [yt, yt], color="#1D3557", lw=1.1, zorder=4)
-        ax.plot([cx, cx], [yt - 0.095, yt + 0.095], color="#1D3557", lw=1.1, zorder=4)
-
-    for k in range(n_qubits):
-        draw_gate(x_ry1, y_pos[k], rf"$R_y(\theta_{k})$")
-    for k in range(0, n_qubits - 1, 2):
-        draw_cnot(x_cx_even, k, k + 1)
-    for k in range(1, n_qubits - 1, 2):
-        draw_cnot(x_cx_odd, k, k + 1)
-    for k in range(n_qubits):
-        draw_gate(x_rz, y_pos[k], rf"$R_z(\phi_{k})$", fc="#F2F7F4", ec=C_GC)
-        draw_gate(x_ry2, y_pos[k], rf"$R_y(\psi_{k})$", fc="#EEF4FA", ec=C_QWC)
+    for k, y in enumerate(y_pos):
+        draw_gate(0.72, y, r"$R_y(\pi/2)$")
+        for layer in (0, 1):
+            start = 1.94 + 3.33 * layer
+            if k < n_qubits - 1:
+                draw_gate(start + 1.1 * (k % 2), y - 0.31,
+                          rf"$R_{{zz}}(\gamma_{{{k},{layer}}})$", h=0.97,
+                          fc="#EAF6F0", ec=C_GC)
+            draw_gate(start + 2.2, y, rf"$R_x(\beta_{{{k},{layer}}})$")
+        draw_gate(8.72, y, rf"$R_y(\theta_{k})$")
+        draw_gate(9.85, y, rf"$R_z(\phi_{k})$")
 
     y_bot, y_top = y_pos[-1] - 0.24, y_pos[0] + 0.24
     basis_box = FancyBboxPatch(
@@ -158,7 +143,7 @@ def plot_fig1_brickwall_circuit() -> None:
     ax.text(
         x_basis,
         (y_bot + y_top) / 2,
-        "换基电路 $V$\n\nQWC / 去随机 /\n随机 Pauli / Haar:\n单比特旋转\n\nGC:\nClifford 线路",
+        "换基电路\n$V_m$",
         ha="center",
         va="center",
         fontsize=6.9,
@@ -185,27 +170,11 @@ def plot_fig1_brickwall_circuit() -> None:
             zorder=4,
         )
 
-    ax.axvline(x=7.55, color="#888888", lw=0.9, ls=":", zorder=1)
+    ax.axvline(x=10.66, color="#888888", lw=0.9, ls=":", zorder=1)
     y_label = y_top + 0.24
-    ax.text(x_ry1, y_label, "层 1: $R_y$", ha="center", va="bottom", fontsize=8.4, color=C_QWC)
-    ax.text(
-        (x_cx_even + x_cx_odd) / 2,
-        y_label,
-        "层 2–3: 砖墙 CNOT\n(偶键 + 奇键)",
-        ha="center",
-        va="bottom",
-        fontsize=8.2,
-        color="#1D3557",
-    )
-    ax.text(
-        (x_rz + x_ry2) / 2,
-        y_label,
-        "层 4–5: 非 Clifford 旋转",
-        ha="center",
-        va="bottom",
-        fontsize=8.4,
-        color=C_GC,
-    )
+    for x, label in [(0.72, "制备 $|+\\rangle$"), (3.04, "第一轮  $\\ell=0$"),
+                     (6.37, "第二轮  $\\ell=1$"), (9.28, "局域旋转")]:
+        ax.text(x, y_label, label, ha="center", va="bottom", fontsize=8.4, color=C_QWC)
     ax.text(x_basis, y_label, "测量换基", ha="center", va="bottom", fontsize=8.4, color="#7A4608")
     ax.text(x_meas, y_label, "$Z$ 读出", ha="center", va="bottom", fontsize=8.4, color="#333333")
 
@@ -247,8 +216,8 @@ def plot_fig2_highweight_comparison() -> None:
     g_dr = [shadow[n]["derandomized"][0]["num_unique_bases"] for n in names]
 
     for off, vals, col, lbl in [
-        (offs0[0], g_gc, C_GC, "GC（跨组复用）"),
-        (offs0[1], g_qwc, C_QWC, "QWC（跨组复用，0 CNOT）"),
+        (offs0[0], g_gc, C_GC, "GC"),
+        (offs0[1], g_qwc, C_QWC, "QWC（0 CNOT）"),
         (offs0[2], g_dr, C_DERAND, "去随机化 Pauli（0 CNOT）"),
     ]:
         bars = ax0.bar(x + off, vals, width=w0 * 0.9, color=col, edgecolor="#222222", lw=0.55, label=lbl, zorder=3)
@@ -296,8 +265,8 @@ def plot_fig2_highweight_comparison() -> None:
 
     # ── (b) 逐项平均 RMSE & (c) 总期望 RMSE（对数纵轴，五方案并列） ──
     methods = [
-        ("GC（跨组复用）", C_GC),
-        ("QWC（跨组复用，0 CNOT）", C_QWC),
+        ("GC", C_GC),
+        ("QWC（0 CNOT）", C_QWC),
         ("去随机化 Pauli（0 CNOT）", C_DERAND),
         ("随机 Pauli（$200\\mathrm{k}\\times 1$）", C_PAULI),
         ("随机 Haar（$200\\mathrm{k}\\times 1$）", C_HAAR),
@@ -430,8 +399,8 @@ def plot_fig3_local_comparison() -> None:
     fig.subplots_adjust(wspace=0.35)
 
     bar_labels = [
-        f"QWC+复用\n({u_loc['qwc']['num_groups']}基)",
-        f"GC+复用\n({u_loc['gc']['num_groups']}基)",
+        f"QWC\n({u_loc['qwc']['num_groups']}基)",
+        f"GC\n({u_loc['gc']['num_groups']}基)",
         f"去随机化\n({dr['num_unique_bases']}基)",
         "随机Pauli\n(200k×1)",
         "随机Haar\n(200k×1)",
@@ -529,11 +498,11 @@ def plot_fig3_local_comparison() -> None:
     ax2.axhline(q_tot, color=C_QWC, ls=":", lw=1.2, alpha=0.8)
     ax2.scatter(
         [q_nu], [q_tot], marker="^", s=85, color=C_QWC, edgecolor="#111111", lw=0.7, zorder=6,
-        label=f"QWC+复用（{int(q_nu)} 电路，0 CNOT）",
+        label=f"QWC（{int(q_nu)} 电路，0 CNOT）",
     )
     ax2.scatter(
         [g_nu], [g_tot], marker="v", s=85, color=C_GC, edgecolor="#111111", lw=0.7, zorder=6,
-        label=f"GC+复用（{int(g_nu)} 电路）",
+        label=f"GC（{int(g_nu)} 电路）",
     )
     ax2.axhline(d_tot, color=C_DERAND, ls="-.", lw=1.2, alpha=0.85)
     ax2.scatter(
@@ -553,7 +522,7 @@ def plot_fig3_local_comparison() -> None:
     ax2.annotate(
         f"{p_tot[-1]:.4f}",
         xy=(nus[-1], p_tot[-1]),
-        xytext=(-4, 11),
+        xytext=(-4, -25),
         textcoords="offset points",
         ha="right",
         fontsize=7.3,
@@ -563,7 +532,7 @@ def plot_fig3_local_comparison() -> None:
     ax2.annotate(
         f"{h_tot[-1]:.4f}",
         xy=(nus[-1], h_tot[-1]),
-        xytext=(-6, -22),
+        xytext=(-6, 10),
         textcoords="offset points",
         ha="right",
         fontsize=7.3,
@@ -594,7 +563,7 @@ def plot_fig3_local_comparison() -> None:
     ax2.set_xscale("log")
     ax2.set_yscale("log")
     ax2.set_xlim(5.5, 380_000)
-    ax2.set_ylim(0.042, 0.68)
+    ax2.set_ylim(0.033, 1.0)
     ax2.set_xlabel("测量基数（随机方案按抽基次数计）", fontsize=8.5)
     ax2.set_ylabel("总期望估计 RMSE（对数）", fontsize=8.8)
     ax2.set_title("(c) 测量基数与总期望误差", fontsize=9.3, fontweight="bold", pad=8)
@@ -615,17 +584,17 @@ def plot_fig3_local_comparison() -> None:
     save_fig(fig, "fig3_local_comparison")
 
 
-def plot_fig4_mps_scaling() -> None:
-    """图 4：10–50 比特局域低权重（固定 23% 1+2-body 占比）GPU-MPS 尺度扩展对比。"""
-    raw = json.loads(MPS_SCALING_PATH.read_text(encoding="utf-8"))
+def _plot_scaling_rmse(path: Path, qwc_key: str, qwc_label: str, stem: str) -> None:
+    """图 4、5 共用实测 RMSE 的坐标和样式，仅替换 QWC 方案。"""
+    raw = json.loads(path.read_text(encoding="utf-8"))
     rows = raw["scaling"]
 
     ns = np.array([r["num_qubits"] for r in rows])
-    qwc = [r["qwc"] for r in rows]
     labels = [f"{n}\n({r['num_terms']})" for n, r in zip(ns, rows)]
-    fig, (counts, terms, totals) = plt.subplots(1, 3, figsize=(12.8, 3.95))
-    fig.subplots_adjust(wspace=0.46)
-    for ax in (counts, terms, totals):
+    fig, (terms, totals) = plt.subplots(1, 2, figsize=(9.6, 3.2))
+    fig.subplots_adjust(wspace=0.20, bottom=0.25)
+    for ax in (terms, totals):
+        ax.set_xlabel("量子比特数 $n$（哈密顿量项数 $L$）", fontsize=9, labelpad=5)
         ax.set_xticks(ns)
         ax.set_xticklabels(labels, fontsize=8.5)
         ax.set_xlim(ns[0] - 4.5, ns[-1] + 4.5)
@@ -634,58 +603,59 @@ def plot_fig4_mps_scaling() -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    counts.set_title("(a) QWC 电路数与复用倍率", fontsize=10, fontweight="bold", pad=10)
-    groups = [q["num_groups"] for q in qwc]
-    counts.bar(ns, groups, width=5.6, color=C_QWC, zorder=3)
-    counts.set_ylim(0, 34)
-    counts.set_ylabel("测量电路数", color=C_QWC, fontsize=9)
-    counts.tick_params(axis="y", labelcolor=C_QWC)
-    for x, count in zip(ns, groups):
-        counts.text(x, count / 2, str(count), ha="center", va="center",
-                    fontsize=9, fontweight="bold", color="white", zorder=4)
-
-    reuse = counts.twinx()
-    factors = [q["mean_reuse_factor"] for q in qwc]
-    reuse.plot(ns, factors, marker="D", lw=1.8, markersize=5, color=C_GC)
-    reuse.set_ylim(0, 3.1)
-    reuse.tick_params(axis="y", labelcolor=C_GC, labelsize=8.5)
-    reuse.spines["top"].set_visible(False)
-    for x, factor in zip(ns, factors):
-        reuse.annotate(f"{factor:.2f}×", xy=(x, factor), xytext=(0, 7),
-                       textcoords="offset points", ha="center", va="bottom",
-                       fontsize=8, fontweight="bold", color=C_GC)
-
+    budget = raw["meta"]["total_budget"]
+    budget_tag = {21: "21", 200: "200", 20_000: "20k", 200_000: "200k"}[budget]
     series = [
-        ("qwc", "QWC 复用与补轴", C_QWC, "^", "-"),
+        (qwc_key, qwc_label, C_QWC, "^", "-"),
         ("derandomized_m100", "去随机化 Pauli", C_DERAND, "*", "-"),
-        ("random_pauli_200kx1", "随机 Pauli", C_PAULI, "o", "--"),
-        ("random_haar_200kx1", "随机 Haar", C_HAAR, "s", ":"),
+        (f"random_pauli_{budget_tag}x1", "随机 Pauli", C_PAULI, "o", "--"),
+        (f"random_haar_{budget_tag}x1", "随机 Haar", C_HAAR, "s", ":"),
     ]
-    for ax, key, scale in ((terms, "mean_term_rmse", 1000), (totals, "total_rmse", 1)):
+    for ax, key in ((terms, "mean_term_rmse"), (totals, "total_rmse")):
         for method, label, color, marker, style in series:
-            values = [scale * r[method][key] for r in rows]
+            values = [r[method][key] for r in rows]
+            # 逐轮 jackknife 的点态 95% 正态近似区间，不使用跨轮均值的 SEM。
+            half_widths = [1.96 * r[method][key + "_se"] for r in rows]
+            ax.errorbar(ns, values, yerr=half_widths, fmt="none", ecolor=color,
+                        capsize=2.5, elinewidth=1.0, capthick=0.9, zorder=3)
             ax.plot(ns, values, label=label, marker=marker, color=color, ls=style,
-                    lw=1.8, markersize=8 if marker == "*" else 5.5,
+                    lw=1.6, markersize=6 if marker == "*" else 4,
                     zorder=5 if style == "-" else 4)
-    terms.set_title(r"(b) 逐项平均 RMSE（$\times 10^{-3}$）", fontsize=10, fontweight="bold", pad=10)
-    terms.set_xlabel("量子比特数 $n$（哈密顿量项数 $L$）", fontsize=9, labelpad=6)
-    terms.set_ylim(5.0, 7.1)
-    bound = 1000 * np.sqrt(9 / raw["meta"]["total_budget"])
+    terms.set_title(r"(a) 逐项平均 RMSE", fontsize=10, fontweight="bold", pad=10)
+    bound = np.sqrt(9 / budget)
+    terms.set_ylim(0.70 * bound, 1.09 * bound)
     terms.axhline(bound, color=C_GRAY, ls="-.", lw=1)
-    terms.text(ns[0] - 2, bound + 0.08, r"两体项参考线 $3/\sqrt{N_{\mathrm{tot}}}$",
+    terms.text(ns[0] - 2, bound + 0.015 * bound, r"两体项参考线 $3/\sqrt{N_{\mathrm{tot}}}$",
                fontsize=8, color=C_GRAY, va="bottom")
-    totals.set_title("(c) 总期望 RMSE", fontsize=10, fontweight="bold", pad=10)
-    totals.set_ylim(0, 1.1 * max(r[m]["total_rmse"] for r in rows for m, *_ in series))
+    totals.set_title("(b) 总期望 RMSE", fontsize=10, fontweight="bold", pad=10)
+    # 两幅图采用同一纵轴，便于直接比较原 QWC 和联合 QWC。
+    reference = rows if qwc_key == "qwc" else json.loads(
+        MPS_SCALING_PATH.read_text(encoding="utf-8")
+    )["scaling"]
+    max_total = max(r[m]["total_rmse"] for r in rows for m, *_ in series)
+    totals.set_ylim(0, 1.1 * max(max_total, max(r["qwc"]["total_rmse"] for r in reference)))
     handles, names = terms.get_legend_handles_labels()
     fig.legend(handles, names, loc="lower center", ncol=4, frameon=False,
-               fontsize=9, bbox_to_anchor=(0.51, -0.14))
-    save_fig(fig, "fig4_mps_scaling")
+               fontsize=9, bbox_to_anchor=(0.5, -0.085))
+    save_fig(fig, stem)
+
+
+def plot_fig4_mps_scaling() -> None:
+    _plot_scaling_rmse(MPS_SCALING_PATH, "qwc", "QWC", "fig4_mps_scaling")
+
+
+def plot_fig5_joint_qwc() -> None:
+    _plot_scaling_rmse(
+        REPO_ROOT / "data/exp_joint_qwc.json", "joint_qwc", "联合 QWC", "fig5_joint_qwc"
+    )
 
 
 def plot_all_figures() -> None:
-    """绘制全部四张论文正文插图并输出到 figs/ 目录。"""
+    """绘制全部五张论文正文插图并输出到 figs/ 目录。"""
     plot_fig1_brickwall_circuit()
     plot_fig2_highweight_comparison()
     plot_fig3_local_comparison()
     if MPS_SCALING_PATH.exists():
         plot_fig4_mps_scaling()
+    if (REPO_ROOT / "data/exp_joint_qwc.json").exists():
+        plot_fig5_joint_qwc()

@@ -16,6 +16,8 @@
 \usepackage{xurl}
 
 \usepackage{xeCJK}
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
 \renewcommand{\abstractname}{摘要}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
@@ -54,34 +56,43 @@
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{10 比特线性 Pauli 期望后处理中稠密影子构造与无矩阵流式因式分解的资源对比。}对比直接构造并缓存全部 $N_U$ 个 $2^{10}\times 2^{10}$ 复数稠密影子密度矩阵（单 setting 占 $16\,\mathrm{MB}$）的常规实现与本文无矩阵逐比特因式分解流式实现（基于 \texttt{qmeas.random}，CPU 批大小 $B=2000$、单卡 GPU FP32 批大小 $B=20{,}000$，同时评估全部三个实例的 $1600$ 条 Pauli 串）的峰值内存与 200 轮实测耗时；4 比特砖墙态上与显式稠密影子的最大逐项偏差分别为 $6.11\times 10^{-16}$（随机 Pauli）与 $1.11\times 10^{-15}$（随机 Haar）。}
+\caption{\textbf{10 比特经典影子估计的内存估算与实测耗时。}稠密估算按每基缓存一个双精度复数矩阵计算。流式估算取双精度、批大小上限 $2000$。计时使用 GPU 单精度，批大小上限 $20{,}000$，同时估计三个实例的 Pauli 项。}
 \label{tab:S1}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.20}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrr@{}}
 \toprule
-抽基次数 $N_U$ & 稠密影子理论内存 & 流式峰值内存 & 压缩倍率 & GPU FP32 200 轮耗时（Pauli / Haar） \\
+抽基次数 $N_U$ & 稠密估算 & 流式估算 & 压缩倍率 & 200 轮耗时（Pauli / Haar） \\
 \midrule
-200     & 3.13\,GB     & 4.79\,MB  & $668\times$    & 3.6\,s / 3.4\,s \\
-2,000   & 31.25\,GB    & 47.53\,MB & $673\times$    & 3.6\,s / 3.9\,s \\
-20,000  & 312.50\,GB   & 47.53\,MB & $6{,}733\times$  & 8.2\,s / 10.1\,s \\
-200,000 & 3,125.00\,GB & 47.53\,MB & $67{,}333\times$ & 30.9\,s / 48.3\,s \\
+200     & 3.12\,GiB     & 3.24\,MiB  & $988\times$     & 0.87\,s / 0.58\,s \\
+2,000   & 31.25\,GiB    & 31.79\,MiB & $1{,}007\times$ & 0.56\,s / 0.67\,s \\
+20,000  & 312.50\,GiB   & 31.79\,MiB & $10{,}066\times$ & 0.95\,s / 1.81\,s \\
+200,000 & 3,125.00\,GiB & 31.79\,MiB & $100{,}660\times$ & 5.78\,s / 13.33\,s \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\section*{补充说明 1：线性 Pauli 期望的无矩阵流式经典影子与 GPU 单精度加速}
+\section*{补充说明 1\quad 流式经典影子与 GPU 精度对照}
 
-在面向纯度与多副本非线性泛函的随机测量后处理中，常规做法往往为每个测量 setting 显式构造并缓存完整的 $2^n\times 2^n$ 稠密影子算符~\cite{huang2020,elben2023}，导致内存随 $O(N_U\cdot 4^n)$ 指数增长（10 比特 $N_U=200{,}000$ 时理论存储需求达 $3.1\,\mathrm{TB}$）。
+若为每次抽基保存一个 $2^n\times 2^n$ 稠密影子矩阵，存储量为 $O(N_U4^n)$。对于线性 Pauli 期望，可直接使用乘积结构~\cite{huang2020,elben2023}
+\[
+ \operatorname{Tr}\left(P\bigotimes_k\hat\rho_k\right)
+ =\prod_k\operatorname{Tr}(P_k\hat\rho_k).
+\]
+恒等位贡献为 $1$，同一测量方向下的多次读出共享旋转参数，因而可按批累加并释放中间量。表~\ref{tab:S1} 的流式估算含态矢、概率、旋转参数和目标项编码。GPU 计时包含旋转、采样和影子后处理。
 
-然而，当目标仅限于估计线性 Pauli 期望 $\mathrm{Tr}(P\hat{\rho})$ 时，完全无需构造任何 $2^n\times 2^n$ 密度矩阵。利用单比特直积结构 $\mathrm{Tr}\big(\bigotimes_k P_k\hat{\rho}_k\big)=\prod_k\mathrm{Tr}(P_k\hat{\rho}_k)$，每条 Pauli 串在单个 setting 下的贡献可直接分解为非恒等位上的标量连乘；同时，同一 setting 下全部 $N_M$ 发读出共享相同的单比特旋转轴几何因子，可提到 $N_M$ 次采样奇偶均值之外，按批流式累加并即算即弃。如表~\ref{tab:S1} 所示，该无矩阵流式实现在 4 比特砖墙态双精度校验中与显式稠密影子偏差不超过 $1.11\times 10^{-15}$（数学严格等价），10 比特 $B=2000$ 下峰值内存恒定在 $47.53\,\mathrm{MB}$（压缩逾 $6.7\times 10^4$ 倍；纯后处理不含态矢模拟时不足 $1\,\mathrm{MB}$）。
+在 4 比特极化纠缠态上，用双精度比较流式实现与显式稠密影子，随机 Pauli 与局域 Haar 的最大逐项绝对误差分别为 $0$ 和 $5.55\times10^{-16}$。
 
-在 NVIDIA RTX PRO 4000 Blackwell 上，10 比特态矢模拟每轮抽基 $200{,}000$ 次，每次测量一发，批大小为 $20{,}000$。随机 Pauli 与 Haar 的单轮耗时分别从 FP64 的 $0.233$ 和 $0.406$ 秒降至 FP32 的 $0.115$ 和 $0.174$ 秒。在局域模型的 30 轮对照中，随机 Pauli 的逐项平均 RMSE 分别为 $0.006512$ 和 $0.006513$，随机 Haar 分别为 $0.006392$ 和 $0.006393$。这些精度对照仅针对态矢模拟。去随机化 Pauli~\cite{huang2021} 在离线合并重复基后，按兼容基汇总读出。相关数据见 \path{data/exp_shadow_results.json} 和 \path{data/bench_gpu_precision.json}。
+在 NVIDIA RTX PRO 4000 Blackwell 上用 \texttt{QuKitAer} + \texttt{CUDA.jl} 对相同制备方式的 10 比特态进行 $30$ 轮精度对照，每轮抽基 $200{,}000$ 次，每基测量一次。随机 Pauli 的平均单轮耗时从 FP64 的 $0.066$ 秒降至 FP32 的 $0.034$ 秒，局域模型的逐项平均 RMSE 分别为 $0.006408$ 与 $0.006544$。局域 Haar 的耗时从 $0.116$ 秒降至 $0.071$ 秒，误差分别为 $0.006484$ 和 $0.006488$。数据见 \path{data/bench_gpu_precision.json}。
 
 \section*{补充说明 2\quad 右正交 MPS 的批量条件采样}
 
-50 比特的单精度复数态矢占 $2^{50}\times 8$ 字节，即 $8\,\mathrm{PiB}$。本文初态线路对每个链上切分仅施加一次跨切分的 $\mathrm{CNOT}$。该门可写为两个直积算符之和，因此从乘积态出发，每个切分的 Schmidt 秩至多为 $2$。五个实例实际得到的最大 MPS 键维均为 $\chi=2$。
+50 比特的单精度复数态矢需要 $8\,\mathrm{PiB}$。本文的两轮演化在每个链上切分处共施加两次 $R_{zz}$。由
+\[
+ R_{zz}(\gamma)=\cos(\gamma/2)\,I\otimes I-i\sin(\gamma/2)\,Z\otimes Z
+\]
+可知每次跨切分作用至多使 Schmidt 秩翻倍。从乘积态出发，最终键维满足 $\chi\le 4$，五个实例的最大键维均为 $4$。
 
 在第 $k$ 个比特上，设右正交 MPS 的两个矩阵为 $A^{[k],s}\in\mathbb C^{\chi_k\times\chi_{k+1}}$，$s=0,1$。施加单比特幺正门 $U_k$ 后，矩阵的维数保持不变。由 $U_k^\dagger U_k=I$ 得
 \begin{equation}
@@ -97,31 +108,65 @@
 \end{equation}
 每次按此概率抽取 $b_k$ 后更新 $v$，直至得到完整比特串。对 $B$ 组基、每基 $N_M$ 发，采样计算量为 $O(BN_Mn\chi^2)$，轨迹边界向量所需空间为 $O(BN_M\chi)$，另需存储换基参数、局域张量和分块后处理的中间量。
 
-\textbf{数值精度}\enspace \texttt{qmeas.random.mps} 用双精度构造 MPS，奇异值相对阈值为 $10^{-12}$，未预设最大键维。10 比特初态与直接态矢计算相比，振幅和 $100$ 条局域 Pauli 期望的最大绝对偏差分别为 $1.62\times10^{-16}$ 和 $6.66\times10^{-16}$。这两项校验针对双精度构造和收缩。实际 GPU 条件采样采用 FP32，QWC 和去随机化方案用 FP64 累加奇偶和，随机影子在 GPU 上用 FP32 累加。各轮输出转为双精度后统计 RMSE。
+\textbf{数值精度}\enspace \texttt{QuKitAer} 用双精度构造右正交 MPS，奇异值相对阈值为 $10^{-12}$，未预设最大键维。10 比特初态与直接态矢计算相比，对齐全局相位后的振幅和全部 $435$ 条一体、二体 Pauli 期望的最大绝对偏差分别为 $3.21\times10^{-16}$ 和 $3.33\times10^{-15}$。这两项校验针对双精度构造和收缩。实际 GPU 条件采样采用 FP32，QWC 和去随机化方案用 FP64 累加奇偶和，随机影子在 GPU 上以双精度共享内存归约（\texttt{MeasurementCUDAExt}）。各轮输出均以双精度统计 RMSE。
 
 \begin{table}[htbp]
 \centering
-\caption{\textbf{单卡 GPU 上各方案完成 200 轮 MPS 采样与期望回收的耗时（秒）。}计时不含初态构造、参考值收缩、分组与测量基优化。随机 Pauli 和 Haar 每轮各抽基 $200{,}000$ 次，批大小为 $20{,}000$。}
+\caption{\textbf{单卡 GPU 完成 2000 轮 MPS 采样与期望回收的耗时（秒）。}每轮均用 $20{,}000$ 次测量。随机 Pauli 与局域 Haar 每次抽基测量一发。计时不含初态构造、分组、优化和理论误差计算。}
 \label{tab:mps-time}
 \small
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
 \toprule
-$n$ & $L$ & QWC & 去随机化 Pauli & 随机 Pauli & 随机 Haar \\
+$n$ & $L$ & 原 QWC & 去随机化 & 随机 Pauli & 随机 Haar & 联合 QWC \\
 \midrule
-10 & 100  & 0.791 & 0.734 &  8.23 &   9.35 \\
-20 & 407  & 1.624 & 1.563 & 16.30 &  19.48 \\
-30 & 921  & 2.443 & 2.437 & 22.56 &  30.49 \\
-40 & 1641 & 3.234 & 3.231 & 30.92 &  64.09 \\
-50 & 2569 & 4.214 & 4.187 & 38.89 & 120.63 \\
+10 & 100 & 1.19 & 0.55 & 4.69 & 11.60 & 2.67 \\
+20 & 407 & 0.88 & 0.90 & 9.21 & 22.98 & 0.98 \\
+30 & 921 & 1.44 & 1.28 & 14.15 & 34.62 & 1.21 \\
+40 & 1641 & 1.92 & 1.57 & 18.75 & 46.46 & 1.65 \\
+50 & 2569 & 2.79 & 2.45 & 23.96 & 58.09 & 2.06 \\
 \bottomrule
 \end{tabular*}
 \end{table}
 
-\noindent\begin{minipage}{\linewidth}
-表~\ref{tab:mps-time} 中，50 比特随机 Pauli 与 Haar 平均每轮分别耗时 $0.194$ 和 $0.603$ 秒。含准备和优化在内，五个规模合计耗时 $387.47$ 秒。各规模的 200 轮只反映固定实例上的采样波动。部分不同规模和方案共用随机种子，因此仅作描述性比较。汇总数据见 \path{data/exp_qwc_mps_scaling.json}。
-\end{minipage}
+\FloatBarrier
+\section*{补充说明 3\quad 固定基数的联合优化与校核}
+
+正文表 3 的四种方案共耗时 $265.25$ 秒。表 4 沿用三种对照方案的样本，另用 $18.43$ 秒完成联合优化、采样和四种方案的理论校核。
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{联合 QWC 的局部搜索。}初始值取扩充至 $M$ 个基并均分整数预算（$20{,}000$ 发）后的 $J$。对照列为去随机化的 $J$。$N_m$ 列为优化后单基采样次数范围，$\min e_i$ 为覆盖最少的项获得的有效采样数。耗时只计扩充与搜索。}
+\label{tab:opt}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+$n$ & $M$ & 初始 $J$ & 最终 $J$ & 对照 $J$ & 轮数 & $N_m$ & $\min e_i$ & 耗时（秒）\\
+\midrule
+10 & 97 & 0.03162 & 0.02831 & 0.03064 & 17 & 1--1499 & 2102 & 0.38 \\
+20 & 100 & 0.15321 & 0.12896 & 0.14001 & 31 & 1--564 & 1578 & 0.10 \\
+30 & 100 & 0.37579 & 0.31214 & 0.33819 & 35 & 1--494 & 1614 & 0.31 \\
+40 & 100 & 0.69402 & 0.57601 & 0.61991 & 51 & 68--355 & 1585 & 0.94 \\
+50 & 100 & 1.12834 & 0.93320 & 0.99295 & 52 & 82--330 & 1621 & 1.55 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+搜索种子为 $2026$，采样步长采用多尺度折半递减至单发。五个实例均因整轮无改进而停止。各基互异且至少覆盖一项，全部目标项均被覆盖。
+
+对共同测量的两项，相同轴在乘积中相消。缓存各项左右 MPS 环境，只需重新收缩另一项的支撑区间。10 比特下逐基枚举全部 $1024$ 种读出，联合 QWC 和去随机化的理论总 RMSE 与 MPS 结果相差分别为 $-8.33\times 10^{-17}$ 与 $-1.11\times 10^{-16}$。50 比特联合 QWC 的对角方差和非对角协方差分别为 $0.8769$ 和 $-0.0044$，理论总 RMSE 为 $0.9341$。
+
+\textbf{两种随机测量的交叉二阶矩}\enspace 设 $X_i$ 为正文中的单发影子估计量。两项支撑集的重叠位上 $b_k^2=1$。若该位两轴相同，方向平均给出 $9\mathbb E[u_{k,a}^2]=3$，若不同则给出零。在只属于一项的位点，对方向和读出取平均恢复原 Pauli 分量。因此对随机 Pauli 和局域 Haar 均有
+\[
+ \mathbb E[X_iX_j]=
+ \begin{cases}
+ 3^{|S_i\cap S_j|}\langle P_iP_j\rangle,&P_i,P_j\ \text{逐比特对易},\\
+ 0,&\text{其余情形}.
+ \end{cases}
+\]
+在 $N_M=1$ 且各项系数均为 $1$ 时，理论总方差为
+$(\sum_{i,j}\mathbb E[X_iX_j]-\langle H\rangle^2)/N_{\mathrm{tot}}$，已计入随机抽基与测量读出两部分波动。
 
 \FloatBarrier
+\small\singlespacing
 \bibliographystyle{naturemag}
 \bibliography{references}
 

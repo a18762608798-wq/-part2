@@ -1,451 +1,452 @@
 {
-  "meta": {
-    "num_qubits": 10,
-    "total_budget_target": 200000,
-    "num_trials": 200,
-    "seed": 2026,
-    "backend": "cupy",
-    "precision": "single",
-    "batch_size": 20000,
-    "total_elapsed_sec": 126.48,
-    "dense_vs_factorized_4q_check": {
-      "pauli": {
-        "max_abs_diff": 6.106226635438361e-16
-      },
-      "haar": {
-        "max_abs_diff": 1.1102230246251565e-15
-      }
-    },
-    "memory_comparison_10q": [
-      {
+    "scenarios": [
+        {
+            "label": "全空间随机 (L=500)",
+            "name": "random_500",
+            "derandomized": [
+                {
+                    "num_unique_bases": 606,
+                    "steps": 1000,
+                    "mean_effective_shots": 688,
+                    "min_effective_shots": 200,
+                    "runtime_sec": 1.04,
+                    "median_term_rmse": 0.040858194741283375,
+                    "eta": 4,
+                    "uncovered_terms": 0,
+                    "max_term_rmse": 0.07482428161240821,
+                    "actual_total_shots": 200000,
+                    "noiseless_max_term_err": 3.608224830031759e-16,
+                    "tag": "steps1000_eta4.0",
+                    "mean_term_rmse": 0.041006310414035324,
+                    "mean_cover_groups": 2.082,
+                    "total_rmse": 0.9092385117390761,
+                    "covered_terms": 500,
+                    "total_bias": 0.03905865210758197
+                }
+            ],
+            "random_haar": [
+                {
+                    "shots_per_setting": 1000,
+                    "total_bias": -0.016821896401659764,
+                    "num_settings": 200,
+                    "mean_term_rmse": 0.207722892367948,
+                    "total_rmse": 5.728468844649247,
+                    "runtime_sec_all_trials": 0.58,
+                    "median_term_rmse": 0.18556339712934014,
+                    "max_term_rmse": 0.6955626748532115,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 100,
+                    "total_bias": 0.0616267738816878,
+                    "num_settings": 2000,
+                    "mean_term_rmse": 0.18124661224638294,
+                    "total_rmse": 4.604630786803595,
+                    "runtime_sec_all_trials": 0.67,
+                    "median_term_rmse": 0.17224692096561442,
+                    "max_term_rmse": 0.626032907755929,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 10,
+                    "total_bias": -0.3819963921909111,
+                    "num_settings": 20000,
+                    "mean_term_rmse": 0.17715710675266552,
+                    "total_rmse": 4.675259471368687,
+                    "runtime_sec_all_trials": 1.81,
+                    "median_term_rmse": 0.16964998287745992,
+                    "max_term_rmse": 0.6009739363083743,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 1,
+                    "total_bias": -1.0569527121686846,
+                    "num_settings": 200000,
+                    "mean_term_rmse": 0.1774009108834708,
+                    "total_rmse": 4.758529349298138,
+                    "runtime_sec_all_trials": 13.33,
+                    "median_term_rmse": 0.16956772511851065,
+                    "max_term_rmse": 0.6054136844513716,
+                    "actual_total_shots": 200000
+                }
+            ],
+            "exact_total": -1.3935687888729904,
+            "num_terms": 500,
+            "random_pauli": [
+                {
+                    "shots_per_setting": 1000,
+                    "total_bias": -0.014352973670041624,
+                    "num_settings": 200,
+                    "mean_term_rmse": 0.16976383583878035,
+                    "total_rmse": 5.7009854228480235,
+                    "runtime_sec_all_trials": 0.87,
+                    "median_term_rmse": 0.12058428022001927,
+                    "max_term_rmse": 1.3769014973285107,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 100,
+                    "total_bias": 0.39572573839677083,
+                    "num_settings": 2000,
+                    "mean_term_rmse": 0.1768806925834846,
+                    "total_rmse": 4.349435284673763,
+                    "runtime_sec_all_trials": 0.56,
+                    "median_term_rmse": 0.15228656773286664,
+                    "max_term_rmse": 0.8238129339844283,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 10,
+                    "total_bias": -0.3634481485820269,
+                    "num_settings": 20000,
+                    "mean_term_rmse": 0.1771424503438354,
+                    "total_rmse": 5.089397135850713,
+                    "runtime_sec_all_trials": 0.95,
+                    "median_term_rmse": 0.16593597625114506,
+                    "max_term_rmse": 0.6936702050585312,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 1,
+                    "total_bias": -0.32417931112700926,
+                    "num_settings": 200000,
+                    "mean_term_rmse": 0.17730191544161117,
+                    "total_rmse": 4.723556975995861,
+                    "runtime_sec_all_trials": 5.78,
+                    "median_term_rmse": 0.17030987429575004,
+                    "max_term_rmse": 0.6013509702530385,
+                    "actual_total_shots": 200000
+                }
+            ]
+        },
+        {
+            "label": "全空间随机 (L=1000)",
+            "name": "random_1000",
+            "derandomized": [
+                {
+                    "num_unique_bases": 870,
+                    "steps": 1000,
+                    "mean_effective_shots": 450.6,
+                    "min_effective_shots": 200,
+                    "runtime_sec": 0.21,
+                    "median_term_rmse": 0.05071297025601855,
+                    "eta": 8,
+                    "uncovered_terms": 0,
+                    "max_term_rmse": 0.08180852720096027,
+                    "actual_total_shots": 200000,
+                    "noiseless_max_term_err": 4.163336342344337e-16,
+                    "tag": "steps1000_eta8.0",
+                    "mean_term_rmse": 0.05396559836447897,
+                    "mean_cover_groups": 1.936,
+                    "total_rmse": 1.6526418022787426,
+                    "covered_terms": 1000,
+                    "total_bias": -0.2971418005515205
+                }
+            ],
+            "random_haar": [
+                {
+                    "shots_per_setting": 1000,
+                    "total_bias": -0.6149048613140691,
+                    "num_settings": 200,
+                    "mean_term_rmse": 0.2103474139946509,
+                    "total_rmse": 8.14841929095441,
+                    "runtime_sec_all_trials": 0.58,
+                    "median_term_rmse": 0.1867217820487509,
+                    "max_term_rmse": 0.7590049062180361,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 100,
+                    "total_bias": -0.6496111239860576,
+                    "num_settings": 2000,
+                    "mean_term_rmse": 0.18279766036708484,
+                    "total_rmse": 6.489882580766404,
+                    "runtime_sec_all_trials": 0.67,
+                    "median_term_rmse": 0.17220666454923067,
+                    "max_term_rmse": 0.626032907755929,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 10,
+                    "total_bias": -0.7966055829579193,
+                    "num_settings": 20000,
+                    "mean_term_rmse": 0.17906359231039568,
+                    "total_rmse": 6.755531065083373,
+                    "runtime_sec_all_trials": 1.81,
+                    "median_term_rmse": 0.16806135992932258,
+                    "max_term_rmse": 0.6009739363083743,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 1,
+                    "total_bias": -1.5289338563184622,
+                    "num_settings": 200000,
+                    "mean_term_rmse": 0.17913977656924668,
+                    "total_rmse": 7.1734187153193,
+                    "runtime_sec_all_trials": 13.33,
+                    "median_term_rmse": 0.16987397129433424,
+                    "max_term_rmse": 0.6183630272573611,
+                    "actual_total_shots": 200000
+                }
+            ],
+            "exact_total": -2.311565252966856,
+            "num_terms": 1000,
+            "random_pauli": [
+                {
+                    "shots_per_setting": 1000,
+                    "total_bias": 0.3214735592151041,
+                    "num_settings": 200,
+                    "mean_term_rmse": 0.17156109704888162,
+                    "total_rmse": 7.656995610297605,
+                    "runtime_sec_all_trials": 0.87,
+                    "median_term_rmse": 0.12094790839593103,
+                    "max_term_rmse": 1.7027629633838672,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 100,
+                    "total_bias": -0.2136569982755434,
+                    "num_settings": 2000,
+                    "mean_term_rmse": 0.17907570886810972,
+                    "total_rmse": 6.389326678730498,
+                    "runtime_sec_all_trials": 0.56,
+                    "median_term_rmse": 0.15319424498732426,
+                    "max_term_rmse": 1.0466518688591533,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 10,
+                    "total_bias": -0.11523124516086503,
+                    "num_settings": 20000,
+                    "mean_term_rmse": 0.17864912849323145,
+                    "total_rmse": 7.4433781207878305,
+                    "runtime_sec_all_trials": 0.95,
+                    "median_term_rmse": 0.16699325133920162,
+                    "max_term_rmse": 0.6936702050585312,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 1,
+                    "total_bias": -0.1836971220331436,
+                    "num_settings": 200000,
+                    "mean_term_rmse": 0.17916473234642558,
+                    "total_rmse": 7.4699853395263585,
+                    "runtime_sec_all_trials": 5.78,
+                    "median_term_rmse": 0.17018605081291668,
+                    "max_term_rmse": 0.6013509702530385,
+                    "actual_total_shots": 200000
+                }
+            ]
+        },
+        {
+            "label": "随机 1+2-body (L=100)",
+            "name": "local_12body",
+            "derandomized": [
+                {
+                    "num_unique_bases": 97,
+                    "steps": 100,
+                    "mean_effective_shots": 34720,
+                    "min_effective_shots": 24000,
+                    "runtime_sec": 0.09,
+                    "median_term_rmse": 0.005409893260424759,
+                    "eta": 0.9,
+                    "uncovered_terms": 0,
+                    "max_term_rmse": 0.0067027093828303545,
+                    "actual_total_shots": 200000,
+                    "noiseless_max_term_err": 2.3314683517128287e-15,
+                    "tag": "steps100_eta0.9",
+                    "mean_term_rmse": 0.005322323557980153,
+                    "mean_cover_groups": 16.89,
+                    "total_rmse": 0.05515973829044378,
+                    "covered_terms": 100,
+                    "total_bias": -0.0017806717107373693
+                },
+                {
+                    "num_unique_bases": 179,
+                    "steps": 200,
+                    "mean_effective_shots": 34310,
+                    "min_effective_shots": 26000,
+                    "runtime_sec": 0.11,
+                    "median_term_rmse": 0.005430913096897172,
+                    "eta": 0.9,
+                    "uncovered_terms": 0,
+                    "max_term_rmse": 0.006341401726198562,
+                    "actual_total_shots": 200000,
+                    "noiseless_max_term_err": 2.4424906541753444e-15,
+                    "tag": "steps200_eta0.9",
+                    "mean_term_rmse": 0.005255767580088954,
+                    "mean_cover_groups": 30.62,
+                    "total_rmse": 0.05459067533436034,
+                    "covered_terms": 100,
+                    "total_bias": -0.001101673204707998
+                },
+                {
+                    "num_unique_bases": 409,
+                    "steps": 500,
+                    "mean_effective_shots": 33428,
+                    "min_effective_shots": 27200,
+                    "runtime_sec": 0.2,
+                    "median_term_rmse": 0.005527408365512383,
+                    "eta": 0.9,
+                    "uncovered_terms": 0,
+                    "max_term_rmse": 0.006635019708131456,
+                    "actual_total_shots": 200000,
+                    "noiseless_max_term_err": 2.4424906541753444e-15,
+                    "tag": "steps500_eta0.9",
+                    "mean_term_rmse": 0.005359389470217151,
+                    "mean_cover_groups": 67.87,
+                    "total_rmse": 0.05438419156009407,
+                    "covered_terms": 100,
+                    "total_bias": 0.0020058942072738173
+                }
+            ],
+            "random_haar": [
+                {
+                    "shots_per_setting": 1000,
+                    "total_bias": -0.014645792783189782,
+                    "num_settings": 200,
+                    "mean_term_rmse": 0.049427765228407174,
+                    "total_rmse": 0.5114763012860687,
+                    "runtime_sec_all_trials": 0.58,
+                    "median_term_rmse": 0.046925978439517735,
+                    "max_term_rmse": 0.08047976901727105,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 100,
+                    "total_bias": 0.003086175971467986,
+                    "num_settings": 2000,
+                    "mean_term_rmse": 0.016834144282354708,
+                    "total_rmse": 0.17723065574505917,
+                    "runtime_sec_all_trials": 0.67,
+                    "median_term_rmse": 0.01610766452361336,
+                    "max_term_rmse": 0.029431991434585303,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 10,
+                    "total_bias": 0.004857172297149992,
+                    "num_settings": 20000,
+                    "mean_term_rmse": 0.008070467994190767,
+                    "total_rmse": 0.08685018512066492,
+                    "runtime_sec_all_trials": 1.81,
+                    "median_term_rmse": 0.00798377064042855,
+                    "max_term_rmse": 0.010415847048936586,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 1,
+                    "total_bias": 0.0068237428394599675,
+                    "num_settings": 200000,
+                    "mean_term_rmse": 0.006433829668323975,
+                    "total_rmse": 0.06087728797902468,
+                    "runtime_sec_all_trials": 13.33,
+                    "median_term_rmse": 0.006577057392426383,
+                    "max_term_rmse": 0.0074806157388274536,
+                    "actual_total_shots": 200000
+                }
+            ],
+            "exact_total": 1.2084725750433185,
+            "num_terms": 100,
+            "random_pauli": [
+                {
+                    "shots_per_setting": 1000,
+                    "total_bias": -0.03738626675367329,
+                    "num_settings": 200,
+                    "mean_term_rmse": 0.04681750545073208,
+                    "total_rmse": 0.5554499467735767,
+                    "runtime_sec_all_trials": 0.87,
+                    "median_term_rmse": 0.04206433361513148,
+                    "max_term_rmse": 0.12330026105685793,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 100,
+                    "total_bias": 0.00668582440977028,
+                    "num_settings": 2000,
+                    "mean_term_rmse": 0.016267091986619367,
+                    "total_rmse": 0.15982359742247132,
+                    "runtime_sec_all_trials": 0.56,
+                    "median_term_rmse": 0.014319667420700847,
+                    "max_term_rmse": 0.04046382446186543,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 10,
+                    "total_bias": 0.0011978035339286208,
+                    "num_settings": 20000,
+                    "mean_term_rmse": 0.008019713385656269,
+                    "total_rmse": 0.07916784950921654,
+                    "runtime_sec_all_trials": 0.95,
+                    "median_term_rmse": 0.007761998998478072,
+                    "max_term_rmse": 0.013784014808186265,
+                    "actual_total_shots": 200000
+                },
+                {
+                    "shots_per_setting": 1,
+                    "total_bias": -0.002152625043318368,
+                    "num_settings": 200000,
+                    "mean_term_rmse": 0.006543240936317481,
+                    "total_rmse": 0.0708279347914692,
+                    "runtime_sec_all_trials": 5.78,
+                    "median_term_rmse": 0.006677023347714613,
+                    "max_term_rmse": 0.0076421779340723785,
+                    "actual_total_shots": 200000
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "batch_size": 20000,
+        "memory_comparison_10q": [
+            {
+                "num_settings": 200,
+                "compression_factor": 987.8247762600095,
+                "num_qubits": 10,
+                "dense_one_setting_mb": 16,
+                "dense_all_settings_gb": 3.125,
+                "streaming_peak_mb": 3.23944091796875
+            },
+            {
+                "num_settings": 2000,
+                "compression_factor": 1006.6007487760392,
+                "num_qubits": 10,
+                "dense_one_setting_mb": 16,
+                "dense_all_settings_gb": 31.25,
+                "streaming_peak_mb": 31.7901611328125
+            },
+            {
+                "num_settings": 20000,
+                "compression_factor": 10066.007487760391,
+                "num_qubits": 10,
+                "dense_one_setting_mb": 16,
+                "dense_all_settings_gb": 312.5,
+                "streaming_peak_mb": 31.7901611328125
+            },
+            {
+                "num_settings": 200000,
+                "compression_factor": 100660.07487760391,
+                "num_qubits": 10,
+                "dense_one_setting_mb": 16,
+                "dense_all_settings_gb": 3125,
+                "streaming_peak_mb": 31.7901611328125
+            }
+        ],
+        "precision": "single",
+        "total_budget_target": 200000,
+        "state": "polarized",
+        "num_trials": 200,
+        "backend": "qukit_cuda_mps",
+        "total_elapsed_sec": 31.02,
+        "dense_vs_factorized_4q_check": {
+            "haar": {
+                "max_abs_diff": 5.551115123125783e-16
+            },
+            "pauli": {
+                "max_abs_diff": 0
+            }
+        },
         "num_qubits": 10,
-        "num_settings": 200,
-        "dense_one_setting_mb": 16.0,
-        "dense_all_settings_gb": 3.125,
-        "streaming_peak_mb": 4.7882080078125,
-        "compression_factor": 668.308476736775
-      },
-      {
-        "num_qubits": 10,
-        "num_settings": 2000,
-        "dense_one_setting_mb": 16.0,
-        "dense_all_settings_gb": 31.25,
-        "streaming_peak_mb": 47.5250244140625,
-        "compression_factor": 673.3294805111411
-      },
-      {
-        "num_qubits": 10,
-        "num_settings": 20000,
-        "dense_one_setting_mb": 16.0,
-        "dense_all_settings_gb": 312.5,
-        "streaming_peak_mb": 47.5250244140625,
-        "compression_factor": 6733.294805111411
-      },
-      {
-        "num_qubits": 10,
-        "num_settings": 200000,
-        "dense_one_setting_mb": 16.0,
-        "dense_all_settings_gb": 3125.0,
-        "streaming_peak_mb": 47.5250244140625,
-        "compression_factor": 67332.9480511141
-      }
-    ]
-  },
-  "scenarios": [
-    {
-      "name": "random_500",
-      "label": "全空间随机 (L=500)",
-      "num_terms": 500,
-      "exact_total": -0.40867177609429284,
-      "random_pauli": [
-        {
-          "num_settings": 200,
-          "shots_per_setting": 1000,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.59,
-          "mean_term_rmse": 0.17395780789362977,
-          "median_term_rmse": 0.12454770733349761,
-          "max_term_rmse": 1.3606833319908815,
-          "total_rmse": 5.438532512585066,
-          "total_bias": -0.24257495045964084
-        },
-        {
-          "num_settings": 2000,
-          "shots_per_setting": 100,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.57,
-          "mean_term_rmse": 0.18297855323633022,
-          "median_term_rmse": 0.1529407899061281,
-          "max_term_rmse": 1.0167956338321993,
-          "total_rmse": 5.084772596090794,
-          "total_bias": -0.02317974066647871
-        },
-        {
-          "num_settings": 20000,
-          "shots_per_setting": 10,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 8.22,
-          "mean_term_rmse": 0.184152664211653,
-          "median_term_rmse": 0.16412090376278105,
-          "max_term_rmse": 0.7350935414609839,
-          "total_rmse": 5.1324348812347935,
-          "total_bias": -0.4191563540695272
-        },
-        {
-          "num_settings": 200000,
-          "shots_per_setting": 1,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 30.89,
-          "mean_term_rmse": 0.1852216069647854,
-          "median_term_rmse": 0.17033354505740417,
-          "max_term_rmse": 0.633954959835863,
-          "total_rmse": 4.473607092928109,
-          "total_bias": 0.12239616723093144
-        }
-      ],
-      "random_haar": [
-        {
-          "num_settings": 200,
-          "shots_per_setting": 1000,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.4,
-          "mean_term_rmse": 0.21740688747716405,
-          "median_term_rmse": 0.1866235419951554,
-          "max_term_rmse": 0.8721255512314535,
-          "total_rmse": 6.037315239156277,
-          "total_bias": -0.3185642662429451
-        },
-        {
-          "num_settings": 2000,
-          "shots_per_setting": 100,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.91,
-          "mean_term_rmse": 0.18838008297167289,
-          "median_term_rmse": 0.1718337490159486,
-          "max_term_rmse": 0.6320053130400931,
-          "total_rmse": 5.348879119847072,
-          "total_bias": -0.35649790422379857
-        },
-        {
-          "num_settings": 20000,
-          "shots_per_setting": 10,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 10.14,
-          "mean_term_rmse": 0.18589101822678133,
-          "median_term_rmse": 0.17094990145542066,
-          "max_term_rmse": 0.6208768244848597,
-          "total_rmse": 5.3443395480673095,
-          "total_bias": -0.3089868092690885
-        },
-        {
-          "num_settings": 200000,
-          "shots_per_setting": 1,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 48.27,
-          "mean_term_rmse": 0.18549429384959734,
-          "median_term_rmse": 0.17220967608346732,
-          "max_term_rmse": 0.6060351996716301,
-          "total_rmse": 4.841455284984884,
-          "total_bias": -0.005628824870451632
-        }
-      ],
-      "derandomized": [
-        {
-          "tag": "steps1000_eta4.0",
-          "steps": 1000,
-          "eta": 4.0,
-          "num_unique_bases": 619,
-          "actual_total_shots": 200000,
-          "covered_terms": 500,
-          "uncovered_terms": 0,
-          "mean_cover_groups": 2.08,
-          "mean_effective_shots": 678.8,
-          "min_effective_shots": 200,
-          "noiseless_max_term_err": 3.0531133177191805e-16,
-          "runtime_sec": 3.76,
-          "mean_term_rmse": 0.041245271507205514,
-          "median_term_rmse": 0.040907392921611316,
-          "max_term_rmse": 0.07780111632992104,
-          "total_rmse": 0.8742932895891523,
-          "total_bias": -0.06530726644794432
-        }
-      ]
-    },
-    {
-      "name": "random_1000",
-      "label": "全空间随机 (L=1000)",
-      "num_terms": 1000,
-      "exact_total": -0.41897953656165243,
-      "random_pauli": [
-        {
-          "num_settings": 200,
-          "shots_per_setting": 1000,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.59,
-          "mean_term_rmse": 0.15455346695293076,
-          "median_term_rmse": 0.11174121880622062,
-          "max_term_rmse": 2.1724130897948046,
-          "total_rmse": 7.066424004961273,
-          "total_bias": 0.2211518903211361
-        },
-        {
-          "num_settings": 2000,
-          "shots_per_setting": 100,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.57,
-          "mean_term_rmse": 0.1803198386471574,
-          "median_term_rmse": 0.14692748848180326,
-          "max_term_rmse": 1.1117827028863563,
-          "total_rmse": 7.054385827587867,
-          "total_bias": -0.037224641650688506
-        },
-        {
-          "num_settings": 20000,
-          "shots_per_setting": 10,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 8.22,
-          "mean_term_rmse": 0.17910063129353848,
-          "median_term_rmse": 0.16278191688882537,
-          "max_term_rmse": 0.6588423914032571,
-          "total_rmse": 7.065531598798714,
-          "total_bias": 0.48880693575188744
-        },
-        {
-          "num_settings": 200000,
-          "shots_per_setting": 1,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 30.89,
-          "mean_term_rmse": 0.17939743987273918,
-          "median_term_rmse": 0.16493049349365635,
-          "max_term_rmse": 0.6047124025153064,
-          "total_rmse": 7.10711456851937,
-          "total_bias": 0.23342472335714462
-        }
-      ],
-      "random_haar": [
-        {
-          "num_settings": 200,
-          "shots_per_setting": 1000,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.4,
-          "mean_term_rmse": 0.2108220221369847,
-          "median_term_rmse": 0.18150470967313176,
-          "max_term_rmse": 1.0078701055521309,
-          "total_rmse": 7.38300757525303,
-          "total_bias": -0.12690690652798797
-        },
-        {
-          "num_settings": 2000,
-          "shots_per_setting": 100,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.91,
-          "mean_term_rmse": 0.18252860566420853,
-          "median_term_rmse": 0.16874378642814558,
-          "max_term_rmse": 0.6317536049078717,
-          "total_rmse": 7.368854542689861,
-          "total_bias": 0.31560533360244747
-        },
-        {
-          "num_settings": 20000,
-          "shots_per_setting": 10,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 10.14,
-          "mean_term_rmse": 0.17953307550241854,
-          "median_term_rmse": 0.1673398386942873,
-          "max_term_rmse": 0.5951390777315201,
-          "total_rmse": 6.661899069371583,
-          "total_bias": -0.12493674537842536
-        },
-        {
-          "num_settings": 200000,
-          "shots_per_setting": 1,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 48.27,
-          "mean_term_rmse": 0.17924657574166086,
-          "median_term_rmse": 0.16590273091450797,
-          "max_term_rmse": 0.617849135069485,
-          "total_rmse": 6.469213827775371,
-          "total_bias": 0.8582218572317158
-        }
-      ],
-      "derandomized": [
-        {
-          "tag": "steps1000_eta8.0",
-          "steps": 1000,
-          "eta": 8.0,
-          "num_unique_bases": 855,
-          "actual_total_shots": 200000,
-          "covered_terms": 1000,
-          "uncovered_terms": 0,
-          "mean_cover_groups": 1.816,
-          "mean_effective_shots": 432.6,
-          "min_effective_shots": 200,
-          "noiseless_max_term_err": 3.3306690738754696e-16,
-          "runtime_sec": 5.57,
-          "mean_term_rmse": 0.053625250466959644,
-          "median_term_rmse": 0.0505172834547214,
-          "max_term_rmse": 0.08100166916775556,
-          "total_rmse": 1.7624530528216842,
-          "total_bias": -0.10149074502786726
-        }
-      ]
-    },
-    {
-      "name": "local_12body",
-      "label": "随机 1+2-body (L=100)",
-      "num_terms": 100,
-      "exact_total": 1.1656285081589246,
-      "random_pauli": [
-        {
-          "num_settings": 200,
-          "shots_per_setting": 1000,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.59,
-          "mean_term_rmse": 0.03184039039432371,
-          "median_term_rmse": 0.015107806921387742,
-          "max_term_rmse": 0.1554182978531096,
-          "total_rmse": 0.46427791377646593,
-          "total_bias": 0.001922458359718382
-        },
-        {
-          "num_settings": 2000,
-          "shots_per_setting": 100,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.57,
-          "mean_term_rmse": 0.01270229711467084,
-          "median_term_rmse": 0.007980517154855857,
-          "max_term_rmse": 0.047029837838232884,
-          "total_rmse": 0.1595637930888642,
-          "total_bias": 0.00927798397631907
-        },
-        {
-          "num_settings": 20000,
-          "shots_per_setting": 10,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 8.22,
-          "mean_term_rmse": 0.007545875223726263,
-          "median_term_rmse": 0.007000000356109055,
-          "max_term_rmse": 0.015199996950225624,
-          "total_rmse": 0.0714022670715131,
-          "total_bias": -0.006804303337493378
-        },
-        {
-          "num_settings": 200000,
-          "shots_per_setting": 1,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 30.89,
-          "mean_term_rmse": 0.006520787878151747,
-          "median_term_rmse": 0.006733646386447923,
-          "max_term_rmse": 0.007589776118067219,
-          "total_rmse": 0.0684266170683438,
-          "total_bias": 0.007232665804759009
-        }
-      ],
-      "random_haar": [
-        {
-          "num_settings": 200,
-          "shots_per_setting": 1000,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.4,
-          "mean_term_rmse": 0.040339943611606914,
-          "median_term_rmse": 0.041568674115886474,
-          "max_term_rmse": 0.0907933229757946,
-          "total_rmse": 0.43306297275674627,
-          "total_bias": 0.004402191852995729
-        },
-        {
-          "num_settings": 2000,
-          "shots_per_setting": 100,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 3.91,
-          "mean_term_rmse": 0.014592243572971474,
-          "median_term_rmse": 0.014641261106836917,
-          "max_term_rmse": 0.031387462299563317,
-          "total_rmse": 0.16105550458785253,
-          "total_bias": -0.004886752889060153
-        },
-        {
-          "num_settings": 20000,
-          "shots_per_setting": 10,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 10.14,
-          "mean_term_rmse": 0.00765618595329127,
-          "median_term_rmse": 0.007396567976436841,
-          "max_term_rmse": 0.01201634234552806,
-          "total_rmse": 0.0762261774840105,
-          "total_bias": 0.006564475516679824
-        },
-        {
-          "num_settings": 200000,
-          "shots_per_setting": 1,
-          "actual_total_shots": 200000,
-          "runtime_sec_all_trials": 48.27,
-          "mean_term_rmse": 0.006529979116715235,
-          "median_term_rmse": 0.006715750244476718,
-          "max_term_rmse": 0.007640851765210092,
-          "total_rmse": 0.06468246791754492,
-          "total_bias": -0.0034260215981172237
-        }
-      ],
-      "derandomized": [
-        {
-          "tag": "steps100_eta0.9",
-          "steps": 100,
-          "eta": 0.9,
-          "num_unique_bases": 91,
-          "actual_total_shots": 200000,
-          "covered_terms": 100,
-          "uncovered_terms": 0,
-          "mean_cover_groups": 15.68,
-          "mean_effective_shots": 34680.0,
-          "min_effective_shots": 24000,
-          "noiseless_max_term_err": 5.551115123125783e-16,
-          "runtime_sec": 0.83,
-          "mean_term_rmse": 0.0052393634455344465,
-          "median_term_rmse": 0.005348495042912916,
-          "max_term_rmse": 0.006408956118517027,
-          "total_rmse": 0.05877944502046029,
-          "total_bias": -0.0005363522555206224
-        },
-        {
-          "tag": "steps200_eta0.9",
-          "steps": 200,
-          "eta": 0.9,
-          "num_unique_bases": 180,
-          "actual_total_shots": 200000,
-          "covered_terms": 100,
-          "uncovered_terms": 0,
-          "mean_cover_groups": 30.1,
-          "mean_effective_shots": 33840.0,
-          "min_effective_shots": 26000,
-          "noiseless_max_term_err": 6.106226635438361e-16,
-          "runtime_sec": 1.36,
-          "mean_term_rmse": 0.005371091678080845,
-          "median_term_rmse": 0.005512861905524809,
-          "max_term_rmse": 0.00646307546660085,
-          "total_rmse": 0.05378371831786288,
-          "total_bias": -0.000819785287927921
-        },
-        {
-          "tag": "steps500_eta0.9",
-          "steps": 500,
-          "eta": 0.9,
-          "num_unique_bases": 402,
-          "actual_total_shots": 200000,
-          "covered_terms": 100,
-          "uncovered_terms": 0,
-          "mean_cover_groups": 65.74,
-          "mean_effective_shots": 33108.0,
-          "min_effective_shots": 27600,
-          "noiseless_max_term_err": 5.551115123125783e-16,
-          "runtime_sec": 2.63,
-          "mean_term_rmse": 0.005394014600807933,
-          "median_term_rmse": 0.0055235370733071575,
-          "max_term_rmse": 0.006261508332923835,
-          "total_rmse": 0.05347895824428121,
-          "total_bias": -0.009676675077514352
-        }
-      ]
+        "seed": 2026
     }
-  ]
 }
