@@ -1,4 +1,0 @@
-[deps]
-matplotlib = ""
-numpy = ""
-python = ">=3.10"
